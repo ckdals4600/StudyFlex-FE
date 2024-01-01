@@ -26,7 +26,7 @@ const Header = () => {
                 <LuUser2 size={20} />
             </div>
             {menuClick ?
-                <div className=' absolute  ease-in-out '>
+                <div className=' absolute  ease-in-out z-10'>
                     <div className='h-screen w-screen fixed top-0 ' onClick={() => setMenuClick(false)} />
                     <div className='shadow-lg menu bg-white w-80 fixed top-0 left-0 h-screen border-r'>
                         {menuBarTexts.map(text =>
