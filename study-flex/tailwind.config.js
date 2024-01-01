@@ -6,8 +6,8 @@ module.exports = {
   ],
   theme: {
     screens: {
-      sm: '430px',
-      md: '768px',
+      sm: "430px",
+      md: "768px",
     },
     extend: {
       colors: {
@@ -15,10 +15,9 @@ module.exports = {
         subColor: "#D4FF59",
         errorColor: "#FC2828",
         grayColor1: "#BCBDC1",
-        grayColor2: "#D9D9D9"
-      }
+        grayColor2: "#D9D9D9",
+      },
     },
   },
   plugins: [require("daisyui")],
 };
-
