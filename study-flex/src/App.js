@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import Header from "./components/Header";
 import Home from "./page/Home";
 import ServiceInfo from "./page/ServiceInfo";
+import Login from "./page/Login";
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/serviceInfo" element={<ServiceInfo />} />
+        <Route path="/signin" element={<Login />} />
       </Routes>
     </div>
   );
