@@ -6,7 +6,7 @@ const StudySlider = ({ isNew }) => {
     return (
         <div>
             <span className='font-bold'>{title}</span>
-            <Swiper>
+            <Swiper >
                 <SwiperSlide>Slide 1</SwiperSlide>
                 <SwiperSlide>Slide 2</SwiperSlide>
                 <SwiperSlide>Slide 3</SwiperSlide>

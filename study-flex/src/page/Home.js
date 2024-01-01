@@ -5,6 +5,7 @@ import MainSlider from '../components/HomeComponents/MainSlider';
 import Categories from '../components/HomeComponents/Categories';
 import TeamRank from '../components/HomeComponents/TeamRank';
 import StudySlider from '../components/HomeComponents/StudySlider';
+import Footer from '../components/Footer';
 // Import Swiper React components
 
 
@@ -40,6 +41,8 @@ const Home = () => {
             <div className='py-7'>
                 <StudySlider isNew={false} />
             </div>
+
+            <Footer />
         </div>
     );
 };
