@@ -3,7 +3,6 @@ import Header from "./components/Header";
 import Home from "./page/Home";
 import Login from "./page/Login";
 import ServiceInfo from "./page/ServiceInfo";
-import Login from "./page/Login";
 
 function App() {
   return (

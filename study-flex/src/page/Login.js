@@ -1,5 +1,9 @@
 import React from "react";
 import { useForm } from "react-hook-form";
+import kakao from "../assets/icons/kakaotalk_sharing_btn_small.png";
+import naver from "../assets/icons/btnG_아이콘사각.png";
+import apple from "../assets/icons/appleid_button@2x.png";
+import studyFlex from "../assets/icons/study_flex_logo.svg";
 
 function Login() {
   const { register, handleSubmit } = useForm();
@@ -31,11 +35,11 @@ function Login() {
         />
       </form>
       <div className="mt-5 flex w-3/4 justify-between">
-        <div className="select-none font-extrabold sm:text-lg md:text-2xl">
+        <div className="select-none font-extrabold sm:text-lg md:text-xl">
           <input type="checkbox" className="w-6 h-6 hover:cursor-pointer" />
           로그인유지
         </div>
-        <div className="font-extrabold sm:text-lg md:text-2xl flex">
+        <div className="font-extrabold sm:text-lg md:text-xl flex">
           <div className="border-r-2 border-black border-solid pr-2 hover:cursor-pointer">
             비밀번호찾기
           </div>
@@ -46,6 +50,26 @@ function Login() {
         <div className="sm:text-4xl text-center md:text-4xl font-bold">
           SNS로 로그인
         </div>
+        <div className=" flex justify-center items-center gap-5 mt-10">
+          <img
+            src={kakao}
+            alt="카카오톡 로그인"
+            className="md:w-20 sm:w-10 rounded-full"
+          />
+          <img
+            src={naver}
+            alt="네이버 로그인"
+            className="md:w-20 sm:w-10 rounded-full"
+          />
+          <img
+            src={apple}
+            alt="애플 로그인"
+            className="md:w-20 sm:w-10 rounded-full"
+          />
+        </div>
+      </div>
+      <div className="mt-20 w-full flex justify-center items-center">
+        <img src={studyFlex} className="w-1/6" />
       </div>
     </div>
   );
