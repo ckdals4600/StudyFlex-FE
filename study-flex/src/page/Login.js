@@ -50,26 +50,26 @@ function Login() {
         <div className="sm:text-4xl text-center md:text-4xl font-bold">
           SNS로 로그인
         </div>
-        <div className=" flex justify-center items-center gap-5 mt-10">
+        <div className="flex justify-center items-center gap-11 mt-10">
           <img
             src={kakao}
             alt="카카오톡 로그인"
-            className="md:w-20 sm:w-10 rounded-full"
+            className="md:w-16 sm:w-10 rounded-full"
           />
           <img
             src={naver}
             alt="네이버 로그인"
-            className="md:w-20 sm:w-10 rounded-full"
+            className="md:w-16 sm:w-10 rounded-full"
           />
           <img
             src={apple}
             alt="애플 로그인"
-            className="md:w-20 sm:w-10 rounded-full"
+            className="md:w-16 sm:w-10 rounded-full"
           />
         </div>
       </div>
-      <div className="mt-20 w-full flex justify-center items-center">
-        <img src={studyFlex} className="w-1/6" />
+      <div className="mt-20 md:w-full flex justify-center items-center">
+        <img src={studyFlex} className="sm:w-48 md:w-48" />
       </div>
     </div>
   );
