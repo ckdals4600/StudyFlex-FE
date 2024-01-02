@@ -4,6 +4,7 @@ import Home from "./page/Home";
 import Login from "./page/Login";
 import ServiceInfo from "./page/ServiceInfo";
 import MakeStudy from "./page/MakeStudy";
+import Study from "./page/Study";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/serviceInfo" element={<ServiceInfo />} />
         <Route path="/makeStudy" element={<MakeStudy />} />
         <Route path="/signin" element={<Login />} />
+        <Route path="/Study" element={<Study />} />
       </Routes>
     </div>
   );
