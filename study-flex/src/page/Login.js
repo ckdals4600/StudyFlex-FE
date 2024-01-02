@@ -35,9 +35,9 @@ function Login() {
         />
       </form>
       <div className="mt-5 flex w-3/4 justify-between">
-        <div className="select-none font-extrabold sm:text-lg md:text-xl">
+        <div className="select-none font-extrabold sm:text-lg md:text-xl flex items-center">
           <input type="checkbox" className="w-6 h-6 hover:cursor-pointer" />
-          로그인유지
+          <div>로그인유지</div>
         </div>
         <div className="font-extrabold sm:text-lg md:text-xl flex">
           <div className="border-r-2 border-black border-solid pr-2 hover:cursor-pointer">
