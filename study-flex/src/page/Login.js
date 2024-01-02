@@ -68,7 +68,9 @@ function Login() {
           />
         </div>
       </div>
-      <div className="mt-20 w-full flex justify-center items-center"></div>
+      <div className="mt-20 w-full flex justify-center items-center">
+        <img src={studyFlex} className="w-1/6" />
+      </div>
     </div>
   );
 }
