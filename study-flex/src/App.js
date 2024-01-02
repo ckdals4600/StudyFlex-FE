@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import Header from "./components/Header";
 import Home from "./page/Home";
+import Login from "./page/Login";
 import ServiceInfo from "./page/ServiceInfo";
 import MakeStudy from "./page/MakeStudy";
 
