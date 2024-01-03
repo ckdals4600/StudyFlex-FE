@@ -8,6 +8,7 @@ import Study from "./page/Study";
 import MyPage from "./page/MyPage";
 import Report from "./page/Report";
 import Ready from "./page/Ready";
+import Inquiry from "./page/Inquiry";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="/mypage" element={<MyPage />} />
         <Route path="/report" element={<Report />} />
         <Route path="/ready" element={<Ready />} />
+        <Route path="/inquiry" element={<Inquiry />} />
       </Routes>
     </div>
   );
