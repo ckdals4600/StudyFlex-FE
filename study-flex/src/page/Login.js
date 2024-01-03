@@ -4,10 +4,15 @@ import kakao from "../assets/icons/kakaotalk_sharing_btn_small.png";
 import naver from "../assets/icons/btnG_아이콘사각.png";
 import apple from "../assets/icons/appleid_button@2x.png";
 import studyFlex from "../assets/icons/study_flex_logo.svg";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
   const { register, handleSubmit } = useForm();
   const onSubmit = (data) => console.log(data);
+  const navigate = useNavigate();
+  const onSignUp = () => {
+    navigate("/ready");
+  };
   return (
     <div className="sm:px-20 md:px-56 mx-2 py-5 flex flex-col justify-center items-center">
       <form
@@ -43,7 +48,10 @@ function Login() {
           <div className="border-r-2 border-black border-solid pr-2 hover:cursor-pointer">
             비밀번호찾기
           </div>
-          <div className="pl-2 hover:cursor-pointer"> 회원가입</div>
+          <div className="pl-2 hover:cursor-pointer" onClick={onSignUp}>
+            {" "}
+            회원가입
+          </div>
         </div>
       </div>
       <div className="border-t-2 border-solid border-gray-300 mt-20 w-3/4 pt-20">

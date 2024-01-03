@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 const Ready = () => {
   const navigate = useNavigate();
   const onHomeClick = () => {
-    navigate("/");
+    navigate("/signin");
   };
   return (
     <div className="text-center flex items-center flex-col pt-40 gap-20">
