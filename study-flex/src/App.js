@@ -7,6 +7,7 @@ import MakeStudy from "./page/MakeStudy";
 import Study from "./page/Study";
 import MyPage from "./page/MyPage";
 import Report from "./page/Report";
+import Ready from "./page/Ready";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Route path="/study" element={<Study />} />
         <Route path="/mypage" element={<MyPage />} />
         <Route path="/report" element={<Report />} />
+        <Route path="/ready" element={<Ready />} />
       </Routes>
     </div>
   );

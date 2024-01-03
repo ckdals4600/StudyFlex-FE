@@ -23,7 +23,7 @@ const MyPage = () => {
       </div>
       <div className="mt-10 md:grid md:grid-flow-col md:grid-cols-2 md:gap-5">
         <div className="mb-10 ">
-          <div className="text-2xl font-bold border-b-2 py-2">계정</div>
+          <div className="text-2xl font-bold border-b-2 py-2 ">계정</div>
           <div className="text-lg font-bold  border-b-2 py-2">이메일 변경</div>
           <div className="text-lg font-bold  border-b-2 py-2">
             비밀번호 변경
