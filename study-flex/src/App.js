@@ -12,6 +12,7 @@ import Inquiry from "./page/Inquiry";
 import Register from "./page/Register";
 import Certify from "./page/Certify";
 import Announce from "./page/Announce";
+import Notfound from "./page/Notfound";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/*" element={<Notfound />} />
         <Route path="/serviceInfo" element={<ServiceInfo />} />
         <Route path="/makeStudy" element={<MakeStudy />} />
         <Route path="/signin" element={<Login />} />
