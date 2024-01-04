@@ -1,16 +1,22 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { IoSearch } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
+import Terms from "../assets/terms/term";
 
 const Register = () => {
+  const [isChecked, setIsChecked] = useState(false);
   const { register, handleSubmit } = useForm();
   const onValid = (data) => {
     console.log(data);
   };
   const navigate = useNavigate();
   const onCertifyClick = () => {
-    navigate("./certify");
+    isChecked ? navigate("./certify") : alert("약관에 동의가 필요합니다.");
+  };
+  const onAgree = (e) => {
+    e.target.checked ? setIsChecked(true) : setIsChecked(false);
+    console.log(isChecked);
   };
   return (
     <div className="sm:px-20 md:px-56 mx-2 py-5">
@@ -44,28 +50,29 @@ const Register = () => {
         <div className="text-xl mt-10 border-l-4 border-gray-200 pl-2 mb-2">
           이용 약관 동의(필수)
         </div>
-        <div className="text-center border-2 border-black border-solid h-56">
-          box
+        <div className="border-2 border-black border-solid h-56 overflow-y-scroll">
+          {Terms[0]}
         </div>
 
         <div className="text-xl mt-10 border-l-4 border-gray-200 pl-2 mb-2">
           개인정보 수집에 의한 동의(필수)
         </div>
-        <div className="text-center border-2 border-black border-solid h-56">
-          box
+        <div className="border-2 border-black border-solid h-56 overflow-y-scroll">
+          {Terms[1]}
         </div>
 
         <div className="flex justify-end text-xl font-bold items-center">
           <div className="mr-5 ">전체 동의하기</div>
-          <input type="checkbox" className="w-5 h-5" />
+          <input type="checkbox" className="w-5 h-5" onChange={onAgree} />
         </div>
       </div>
       <div className="text-center mt-5 text-2xl font-bold">
         <input
-          onClick={onCertifyClick}
           type="button"
           value="웹 메일 인증하기"
-          className="border-2 border-black border-solid rounded-md px-20 py-2 bg-subColor shadow-xl hover:cursor-pointer"
+          className="border-2 border-black border-solid rounded-md px-20 py-2 bg-subColor shadow-xl hover:cursor-pointer
+          "
+          onClick={onCertifyClick}
         />
       </div>
     </div>
