@@ -1,6 +1,6 @@
 import { React, useState } from "react";
 import { useForm } from "react-hook-form";
-import { IoSearch } from "react-icons/io5";
+import SearchInput from "../components/SearchInput";
 import Footer from "../components/Footer";
 import CustomCheckbox from "../components/StudyComponent/CustomCheckbox";
 
@@ -16,19 +16,7 @@ const Study = () => {
 
   return (
     <div className="sm:px-20 md:px-56 mx-2 py-5">
-      <form
-        onSubmit={handleSubmit(onValid)}
-        className="relative flex items-center"
-      >
-        <button className="absolute left-4">
-          <IoSearch />
-        </button>
-        <input
-          placeholder="어떤 스터디를 찾으시나요?"
-          {...register("search")}
-          className="border border-grayColor1 p-2 w-full rounded-full pl-10 focus:outline-mainColor"
-        />
-      </form>
+      <SearchInput />
       <div className="font-bold my-10">자유롭게 스터디를 관리하세요!</div>
       <div className="font-bold grid justify-items-center mb-5">
         스터디 이름
