@@ -1,6 +1,6 @@
 import { React, useState } from "react";
 import { useForm } from "react-hook-form";
-import { IoSearch } from "react-icons/io5";
+import SearchInput from "../components/SearchInput";
 import checkedImg from "../assets/icons/checked.png";
 import uncheckedImg from "../assets/icons/unchecked.png";
 import upArrow from "../assets/icons/upArrow.png";
@@ -74,19 +74,7 @@ const Report = () => {
   ];
   return (
     <div className="sm:px-20 md:px-56 mx-2 py-5">
-      <form
-        onSubmit={handleSubmit(onValid)}
-        className="relative flex items-center"
-      >
-        <button className="absolute left-4">
-          <IoSearch />
-        </button>
-        <input
-          placeholder="어떤 스터디를 찾으시나요?"
-          {...register("search")}
-          className="border border-grayColor1 p-2 w-full rounded-full pl-10 focus:outline-mainColor"
-        />
-      </form>
+      <SearchInput />
       <div className="text-3xl font-bold text-center my-10">신고하기</div>
       <div className="py-14 px-5 mb-10 border border-black flex font-semibold">
         <div className="mr-4">신고 대상자 : </div>

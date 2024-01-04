@@ -1,6 +1,6 @@
 import { React, useState } from "react";
 import { useForm } from "react-hook-form";
-import { IoSearch } from "react-icons/io5";
+import SearchInput from "../components/SearchInput";
 import { useNavigate } from "react-router-dom";
 import CompleteModal from "../components/CompleteModal";
 
@@ -128,19 +128,7 @@ const MakeStudy = () => {
 
   return (
     <div className="sm:px-20 md:px-56 mx-2 py-5">
-      <form
-        onSubmit={handleSubmit(onValid)}
-        className="relative flex items-center"
-      >
-        <button className="absolute left-4">
-          <IoSearch />
-        </button>
-        <input
-          placeholder="어떤 스터디를 찾으시나요?"
-          {...register("search")}
-          className="border border-grayColor1 p-2 w-full rounded-full pl-10 focus:outline-mainColor"
-        />
-      </form>
+      <SearchInput />
       <div className="text-xl font-bold my-10">스터디를 생성하세요 !</div>
       <div className="font-bold mb-5">1. 스터디 대표사진 등록</div>
       <div className="flex items-center mb-10">
