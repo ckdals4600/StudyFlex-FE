@@ -9,6 +9,8 @@ import MyPage from "./page/MyPage";
 import Report from "./page/Report";
 import Ready from "./page/Ready";
 import Register from "./page/Register";
+import Certify from "./page/Certify";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -24,7 +26,9 @@ function App() {
         <Route path="/report" element={<Report />} />
         <Route path="/ready" element={<Ready />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/register/certify" element={<Certify />} />
       </Routes>
+      <Footer />
     </div>
   );
 }
