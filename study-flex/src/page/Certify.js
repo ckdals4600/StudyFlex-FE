@@ -27,7 +27,9 @@ const Certify = () => {
             className="border-2 border-solid mt-5 w-full h-12 focus:outline-mainColor"
           />
           {errors.university?.type === "required" && (
-            <p role="alert">필수 입력 항목입니다.</p>
+            <p role="alert" className="text-red-500">
+              필수 입력 항목입니다.
+            </p>
           )}
 
           <div className="mt-10 text-2xl font-bold">학교 선택</div>
@@ -40,7 +42,9 @@ const Certify = () => {
                 className="border-2 border-solid w-full h-12 focus:outline-mainColor"
               />
               {errors.school?.type === "required" && (
-                <p role="alert">필수 입력 항목입니다.</p>
+                <p role="alert" className="text-red-500">
+                  필수 입력 항목입니다.
+                </p>
               )}
             </div>
             <div className="border-2 border-black border-solid w-1/4 h-12 bg-mainColor hover:cursor-pointer flex justify-center items-center">
@@ -54,7 +58,9 @@ const Certify = () => {
             className="mt-5 w-full h-12 focus:outline-mainColor border-2 border-solid"
           />
           {errors.emailAdr?.type === "required" && (
-            <p role="alert">필수 입력 항목입니다.</p>
+            <p role="alert" className="text-red-500">
+              필수 입력 항목입니다.
+            </p>
           )}
           <input type="submit" className="hidden" />
         </form>
