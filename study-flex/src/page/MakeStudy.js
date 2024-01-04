@@ -1,19 +1,27 @@
 import { React, useState } from "react";
 import { useForm } from "react-hook-form";
 import { IoSearch } from "react-icons/io5";
+import { useNavigate } from "react-router-dom";
+import CompleteModal from "../components/CompleteModal";
 
 const MakeStudy = () => {
   const { register, handleSubmit } = useForm();
   const onValid = (data) => {
     console.log(data);
   };
-  let [mainImg, setMainImg] = useState("");
+
+  const [mainImg, setMainImg] = useState("");
+  const [tempImg, setTempImg] = useState("");
   const setPreviewing = (event) => {
     var reader = new FileReader();
     reader.onload = function (event) {
-      setMainImg(event.target.result);
+      setTempImg(event.target.result);
     };
     reader.readAsDataURL(event.target.files[0]);
+  };
+
+  const confirmImg = () => {
+    setMainImg(tempImg);
   };
 
   const [studyName, setStudyName] = useState("");
@@ -26,7 +34,9 @@ const MakeStudy = () => {
 
     if (response.status === 200) {
       setDuplicationCheckResult("사용 가능합니다.");
+      console.log("성공", studyName);
     } else if (response.status === 201) {
+      console.log("중복");
       setDuplicationCheckResult("중복된 이름입니다.");
     } else {
       setDuplicationCheckResult("오류가 발생하였습니다.");
@@ -94,7 +104,26 @@ const MakeStudy = () => {
       console.log("성공");
     } else {
       console.log("실패");
+      for (let pair of formData.entries()) {
+        console.log(pair[0] + ", " + pair[1]);
+      }
     }
+  };
+
+  const [modalIsOpen, setModalIsOpen] = useState(false);
+  const navigate = useNavigate();
+
+  function openModal() {
+    setModalIsOpen(true);
+  }
+
+  function closeModal() {
+    setModalIsOpen(false);
+  }
+
+  const goToPage = () => {
+    const pageToGo = "/study";
+    navigate(pageToGo);
   };
 
   return (
@@ -117,7 +146,7 @@ const MakeStudy = () => {
       <div className="flex items-center mb-10">
         <img
           alt="대표사진"
-          src={mainImg || "defaultImg.png"}
+          src={tempImg || "defaultImg.png"}
           className="w-52 h-32 object-cover ml-2"
         />
         <label
@@ -133,7 +162,10 @@ const MakeStudy = () => {
           className="hidden" // 숨기기
           onChange={setPreviewing}
         />
-        <button className="text-sm border border-black p-1.5 ml-2 mt-20 min-w-24 h-8 grid justify-items-center">
+        <button
+          className="text-sm border border-black p-1.5 ml-2 mt-20 min-w-24 h-8 grid justify-items-center"
+          onClick={confirmImg}
+        >
           완료
         </button>
       </div>
@@ -199,11 +231,19 @@ const MakeStudy = () => {
       </div>
       <div className="mt-16 font-bold mb-5 grid justify-items-center">
         <button
-          onClick={submitStudy}
+          onClick={() => {
+            submitStudy();
+            openModal();
+          }}
           className="border border-black rounded-2xl py-2 px-10 text-xl bg-mainColor"
         >
           스터디 등록하기
         </button>
+        <CompleteModal
+          isOpen={modalIsOpen}
+          closeModal={closeModal}
+          goToPage={goToPage}
+        />
       </div>
     </div>
   );
