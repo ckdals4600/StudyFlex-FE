@@ -13,6 +13,7 @@ const Study = () => {
   const handleCheckboxChange = (event) => {
     setChecked(event.target.checked);
   };
+
   return (
     <div className="sm:px-20 md:px-56 mx-2 py-5">
       <form
