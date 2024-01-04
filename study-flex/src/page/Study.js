@@ -1,8 +1,10 @@
 import { React, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 import SearchInput from "../components/SearchInput";
 import Footer from "../components/Footer";
 import CustomCheckbox from "../components/StudyComponent/CustomCheckbox";
+import AuthorizedModal from "../components/AuthorizedModal";
 
 const Study = () => {
   const { register, handleSubmit } = useForm();
@@ -12,6 +14,22 @@ const Study = () => {
   const [isChecked, setChecked] = useState(false);
   const handleCheckboxChange = (event) => {
     setChecked(event.target.checked);
+  };
+
+  const [modalIsOpen, setModalIsOpen] = useState(false);
+  const navigate = useNavigate();
+
+  function openModal() {
+    setModalIsOpen(true);
+  }
+
+  function closeModal() {
+    setModalIsOpen(false);
+  }
+
+  const goToPage = () => {
+    const pageToGo = "/study";
+    navigate(pageToGo);
   };
 
   return (
@@ -145,10 +163,15 @@ const Study = () => {
         </div>
       </div>
       <div className="flex font-bold mb-20">
-        <button className="w-1/2 grid justify-items-center">
+        <button onClick={openModal} className="w-1/2 grid justify-items-center">
           <img src="Vector.png" width="32px" height="32px"></img>
           <div>공지하기</div>
         </button>
+        <AuthorizedModal
+          isOpen={modalIsOpen}
+          closeModal={closeModal}
+          goToPage={goToPage}
+        />
         <button className="w-1/2 grid justify-items-center">
           <img src="Siren.png" width="32px" height="32px"></img>
           <div>신고하기</div>

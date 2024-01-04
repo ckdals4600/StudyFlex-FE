@@ -72,6 +72,7 @@ const Report = () => {
       description: ["세부 사항"],
     },
   ];
+
   return (
     <div className="sm:px-20 md:px-56 mx-2 py-5">
       <SearchInput />
