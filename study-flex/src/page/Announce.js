@@ -34,7 +34,11 @@ const Inquiry = () => {
         formTitle="공지사항 검색"
       />
       <ListTableForm />
-      <Pagination />
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        handlePageChange={handlePageChange}
+      />
     </div>
   );
 };
