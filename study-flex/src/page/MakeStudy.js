@@ -65,6 +65,8 @@ const MakeStudy = () => {
     { id: 11, name: "시험기간", selected: false },
     { id: 12, name: "전공", selected: false },
   ]);
+
+  const [selectedCategory, setSelectedCategory] = useState(null);
   const handleCategoryClick = (id) => {
     setCategories(
       categories.map((category) =>
@@ -73,6 +75,8 @@ const MakeStudy = () => {
           : { ...category, selected: false }
       )
     );
+    const selected = categories.find((category) => category.id === id);
+    setSelectedCategory(selected ? selected.name : null);
   };
 
   const [weekCount, setWeekCount] = useState(1);
@@ -84,6 +88,10 @@ const MakeStudy = () => {
   };
 
   const submitStudy = async () => {
+    if (!selectedCategory) {
+      alert("카테고리를 선택해주세요.");
+      return false;
+    }
     const formData = new FormData();
     formData.append("thumbnail", mainImg);
     formData.append("memberId", null);
@@ -108,6 +116,8 @@ const MakeStudy = () => {
         console.log(pair[0] + ", " + pair[1]);
       }
     }
+
+    return true;
   };
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -219,9 +229,10 @@ const MakeStudy = () => {
       </div>
       <div className="mt-16 font-bold mb-5 grid justify-items-center">
         <button
-          onClick={() => {
-            submitStudy();
-            openModal();
+          onClick={async () => {
+            if (await submitStudy()) {
+              openModal();
+            }
           }}
           className="border border-black rounded-2xl py-2 px-10 text-xl bg-mainColor"
         >
