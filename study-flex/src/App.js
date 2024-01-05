@@ -9,7 +9,6 @@ import MyPage from "./page/MyPage";
 import Report from "./page/Report";
 import Ready from "./page/Ready";
 import Inquiry from "./page/Inquiry";
-import Announcement from "./page/Announcement";
 import WriteAnnouncement from "./page/WriteAnnouncement";
 import Register from "./page/Register";
 import Certify from "./page/Certify";
@@ -31,14 +30,11 @@ function App() {
         <Route path="/report" element={<Report />} />
         <Route path="/ready" element={<Ready />} />
         <Route path="/inquiry" element={<Inquiry />} />
-
-        <Route pahh="/announcement" element={<Announcement />} />
-        <Route path="/:studyNum/announcement" element={<Announcement />} />
-        <Route path="/:studyNum/writeAnnouncement" element={<WriteAnnouncement />} />
-
         <Route path="/register" element={<Register />} />
         <Route path="/register/certify" element={<Certify />} />
         <Route path="/announce" element={<Announce />} />
+        <Route path="/:studyNum/announce" element={<Announce />} />
+        <Route path="/:studyNum/writeAnnouncement" element={<WriteAnnouncement />} />
 
       </Routes>
     </div>
