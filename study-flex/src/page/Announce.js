@@ -4,9 +4,11 @@ import SearchInput from "../components/SearchInput";
 import SearchTableForm from "../components/SearchTableForm";
 import ListTableForm from "../components/ListTableForm";
 import Pagination from "../components/Pagination";
+import { useParams } from "react-router-dom";
 
 const Inquiry = () => {
   const { register, handleSubmit } = useForm();
+  const { studyNum } = useParams()
   const onValid = (data) => {
     console.log(data);
   };
