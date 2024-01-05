@@ -11,6 +11,10 @@ import Ready from "./page/Ready";
 import Inquiry from "./page/Inquiry";
 import Announcement from "./page/Announcement";
 import WriteAnnouncement from "./page/WriteAnnouncement";
+import Register from "./page/Register";
+import Certify from "./page/Certify";
+import Announce from "./page/Announce";
+import Notfound from "./page/Notfound";
 
 function App() {
   return (
@@ -18,6 +22,7 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/*" element={<Notfound />} />
         <Route path="/serviceInfo" element={<ServiceInfo />} />
         <Route path="/makeStudy" element={<MakeStudy />} />
         <Route path="/signin" element={<Login />} />
@@ -26,9 +31,15 @@ function App() {
         <Route path="/report" element={<Report />} />
         <Route path="/ready" element={<Ready />} />
         <Route path="/inquiry" element={<Inquiry />} />
+
         <Route pahh="/announcement" element={<Announcement />} />
         <Route path="/:studyNum/announcement" element={<Announcement />} />
         <Route path="/:studyNum/writeAnnouncement" element={<WriteAnnouncement />} />
+
+        <Route path="/register" element={<Register />} />
+        <Route path="/register/certify" element={<Certify />} />
+        <Route path="/announce" element={<Announce />} />
+
       </Routes>
     </div>
   );

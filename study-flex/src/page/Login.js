@@ -4,12 +4,13 @@ import kakao from "../assets/icons/kakaotalk_sharing_btn_small.png";
 import naver from "../assets/icons/btnG_아이콘사각.png";
 import apple from "../assets/icons/appleid_button@2x.png";
 import studyFlex from "../assets/icons/study_flex_logo.svg";
+import Footer from "../components/Footer";
 
 function Login() {
   const { register, handleSubmit } = useForm();
   const onSubmit = (data) => console.log(data);
   return (
-    <div className="sm:px-20 md:px-56 mx-2 py-5 flex flex-col justify-center items-center">
+    <div className="sm:px-10 md:px-40 mx-2 py-5 flex flex-col justify-center items-center">
       <form
         className="mt-10 flex flex-col items-center justify-center gap-5 w-full"
         onSubmit={handleSubmit(onSubmit)}
@@ -35,11 +36,14 @@ function Login() {
         />
       </form>
       <div className="mt-5 flex w-3/4 justify-between">
-        <div className="select-none font-extrabold sm:text-lg md:text-xl flex items-center">
-          <input type="checkbox" className="w-6 h-6 hover:cursor-pointer" />
+        <div className="select-none font-extrabold sm:text-sm md:text-xl flex items-center">
+          <input
+            type="checkbox"
+            className="md:w-6 md:h-6 sm:w-3 sm:h-3 hover:cursor-pointer"
+          />
           <div>로그인유지</div>
         </div>
-        <div className="font-extrabold sm:text-lg md:text-xl flex">
+        <div className="font-extrabold sm:text-sm md:text-xl flex">
           <div className="border-r-2 border-black border-solid pr-2 hover:cursor-pointer">
             비밀번호찾기
           </div>
@@ -68,9 +72,7 @@ function Login() {
           />
         </div>
       </div>
-      <div className="mt-20 md:w-full flex justify-center items-center">
-        <img src={studyFlex} className="sm:w-48 md:w-48" />
-      </div>
+      <Footer />
     </div>
   );
 }
