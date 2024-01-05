@@ -4,7 +4,7 @@ import Person from "../assets/icons/personIcon.svg";
 const MyPage = () => {
   return (
     <div className="sm:px-10 md:px-56 mx-2 py-5 flex flex-col">
-      <div className="md:w-1/4 flex justify-between items-center">
+      <div className="md:w-full flex justify-start gap-2 items-center">
         <img src={Person} className="md:mr-3" />
         <div>
           <div className="flex justify-center items-center gap-4">
