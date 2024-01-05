@@ -1,22 +1,32 @@
 import React, { useState } from "react";
 import { LuUser2 } from "react-icons/lu";
 import logo from "../assets/icons/study_flex_logo.svg";
+import { Link, useNavigate } from "react-router-dom";
 
 export function cls(...classnames) {
   return classnames.join(" ");
 }
 const menuBarTexts = [
-  "내 관심 카테고리 설정",
-  "이용후기",
-  "공지사항",
-  "문의사항",
-  "서비스 정보",
-  "Q&A",
-  "자주 묻는 질문",
-  "신고하기",
+  { text: "이용후기", link: "준비중" },
+  { text: "공지사항", link: "announce" },
+  { text: "문의사항", link: "inquiry" },
+  { text: "서비스 정보", link: "serviceInfo" },
+  { text: "Q&A", link: "준비중" },
+  { text: "자주 묻는 질문", link: "준비중" },
+  { text: "신고하기", link: "" }
+
 ];
 const Header = () => {
   const [menuClick, setMenuClick] = useState(false);
+  const navigate = useNavigate()
+  const [modal, setModal] = useState(false)
+
+  const onClickBtn = (link) => {
+    if (link == "준비중") {
+      setModal(true)
+      setTimeout(() => setModal(false), 3000)
+    } else navigate(`/${link}`)
+  }
 
   return (
     <div className="flex justify-between items-center p-2 py-5">
@@ -40,19 +50,19 @@ const Header = () => {
         </svg>
       </div>
 
-      <div className="flex items-center">
-        <span className="font-bold text-xl">
+      <div className="flex items-center ">
+        <Link to="/" className="font-bold text-xl">
           <img src={logo} />
-        </span>
-        <div className="hidden md:inline-block space-x-3 px-2">
-          {menuBarTexts.map((text) => (
-            <span className="cursor-pointer">{text}</span>
+        </Link>
+        <div className="hidden md:inline-block  px-5">
+          {menuBarTexts.map((text, i) => (
+            <div key={i} onClick={() => onClickBtn(text.link)} className="btn  btn-ghost">{text.text}</div>
           ))}
         </div>
       </div>
-      <div>
+      <Link to="/mypage">
         <LuUser2 size={20} />
-      </div>
+      </Link>
       {menuClick ? (
         <div className=" absolute  ease-in-out z-10">
           <div
@@ -60,22 +70,22 @@ const Header = () => {
             onClick={() => setMenuClick(false)}
           />
           <div className="shadow-lg menu bg-white w-80 fixed top-0 left-0 h-screen border-r">
-            {menuBarTexts.map((text) => (
-              <li>
+            {menuBarTexts.map((text, i) => (
+              <li key={i} onClick={() => onClickBtn(text.link)}>
                 <a className="flex justify-between">
-                  {text}
+                  {text.text}
                   <span>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
-                      stroke-width="1.5"
+                      strokeWidth="1.5"
                       stroke="currentColor"
                       class="w-6 h-6"
                     >
                       <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                         d="m8.25 4.5 7.5 7.5-7.5 7.5"
                       />
                     </svg>
