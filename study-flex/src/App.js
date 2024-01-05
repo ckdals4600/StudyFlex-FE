@@ -9,10 +9,12 @@ import MyPage from "./page/MyPage";
 import Report from "./page/Report";
 import Ready from "./page/Ready";
 import Inquiry from "./page/Inquiry";
+import Announcement from "./page/Announcement";
+import WriteAnnouncement from "./page/WriteAnnouncement";
 
 function App() {
   return (
-    <div>
+    <div className="flex flex-col h-screen">
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -24,6 +26,9 @@ function App() {
         <Route path="/report" element={<Report />} />
         <Route path="/ready" element={<Ready />} />
         <Route path="/inquiry" element={<Inquiry />} />
+        <Route pahh="/announcement" element={<Announcement />} />
+        <Route path="/:studyNum/announcement" element={<Announcement />} />
+        <Route path="/:studyNum/writeAnnouncement" element={<WriteAnnouncement />} />
       </Routes>
     </div>
   );
