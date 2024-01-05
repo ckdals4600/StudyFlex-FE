@@ -6,7 +6,11 @@ import apple from "../assets/icons/appleid_button@2x.png";
 import Footer from "../components/Footer";
 
 function Login() {
-  const { register, handleSubmit } = useForm();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
   const onSubmit = (data) => console.log(data);
   return (
     <div className="sm:px-10 mx-2 py-5 flex flex-col justify-center items-center">
@@ -14,20 +18,37 @@ function Login() {
         className="mt-10 flex flex-col items-center justify-center gap-5 w-80 md:w-5/12 "
         onSubmit={handleSubmit(onSubmit)}
       >
-        <div className="sm:text-3xl text-center md:text-3xl font-bold mt-10">
-          회원 로그인
+        <div className="w-full">
+          <div className="sm:text-3xl text-center md:text-3xl font-bold mt-10">
+            회원 로그인
+          </div>
+          <input
+            placeholder="ID"
+            {...register("id", { required: true, maxLength: 20 })}
+            aria-invalid={errors.id ? "true" : "false"}
+            className="border-2 border-gray-400 border-solid pl-5 sm:h-10 md:h-15 w-full sm:text-xl md:text-2xl focus:outline-mainColor"
+          />
+          {errors.id?.type === "required" && (
+            <div role="alert" className="text-red-500 w-full">
+              아이디를 입력하세요.
+            </div>
+          )}
         </div>
-        <input
-          placeholder="ID"
-          {...register("id", { required: true, maxLength: 20 })}
-          className="border-2 border-gray-400 border-solid pl-5 sm:h-10 md:h-15 w-full sm:text-xl md:text-2xl"
-        />
-        <input
-          placeholder="PW"
-          type="password"
-          className="border-2 border-gray-400 border-solid pl-5 sm:h-10 md:h-15 w-full md:text-2xl"
-          {...register("pw", { pattern: /^[A-Za-z]+$/i })}
-        />
+
+        <div className="w-full">
+          <input
+            placeholder="PW"
+            type="password"
+            className="border-2 border-gray-400 border-solid pl-5 sm:h-10 md:h-15 w-full md:text-2xl focus:outline-mainColor"
+            {...register("pw", { pattern: /^[A-Za-z]+$/i })}
+            aria-invalid={errors.pw ? "true" : "false"}
+          />
+          {errors.id?.type === "required" && (
+            <div role="alert" className="text-red-500 w-full">
+              비밀번호를 입력하세요.
+            </div>
+          )}
+        </div>
         <input
           className="bg-black text-white sm:h-10 md:h-15 w-full hover:cursor-pointer sm:text-xl md:text-2xl"
           type="submit"
