@@ -80,17 +80,17 @@ function Login() {
           <img
             src={kakao}
             alt="카카오톡 로그인"
-            className="md:w-12 sm:w-10 w-10 rounded-full"
+            className="md:w-12 sm:w-10 rounded-full"
           />
           <img
             src={naver}
             alt="네이버 로그인"
-            className="md:w-12 sm:w-10 w-10 rounded-full"
+            className="md:w-12 sm:w-10 rounded-full"
           />
           <img
             src={apple}
             alt="애플 로그인"
-            className="md:w-12 sm:w-10 w-10 rounded-full"
+            className="md:w-12 sm:w-10 rounded-full"
           />
         </div>
       </div>
