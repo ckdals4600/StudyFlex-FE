@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { LuUser2 } from "react-icons/lu";
 import logo from "../assets/icons/study_flex_logo.svg";
 import { Link, useNavigate } from "react-router-dom";
+import AlertModal from "./AlertModal";
 
 export function cls(...classnames) {
   return classnames.join(" ");
@@ -13,7 +14,7 @@ const menuBarTexts = [
   { text: "서비스 정보", link: "serviceInfo" },
   { text: "Q&A", link: "준비중" },
   { text: "자주 묻는 질문", link: "준비중" },
-  { text: "신고하기", link: "" }
+  { text: "신고하기", link: "준비중" }
 
 ];
 const Header = () => {
@@ -22,10 +23,15 @@ const Header = () => {
   const [modal, setModal] = useState(false)
 
   const onClickBtn = (link) => {
-    if (link == "준비중") {
+    if (link === "준비중") {
+      setMenuClick(false)
       setModal(true)
-      setTimeout(() => setModal(false), 3000)
+      setTimeout(() => setModal(false), 2000)
     } else navigate(`/${link}`)
+  }
+
+  const closeModal = () => {
+    setModal(false)
   }
 
   return (
@@ -96,6 +102,11 @@ const Header = () => {
           </div>
         </div>
       ) : null}
+      <AlertModal
+        isOpen={modal}
+        closeModal={closeModal}
+        goToPage={() => { }}
+        message="준비 중인 기능입니다" />
     </div>
   );
 };
