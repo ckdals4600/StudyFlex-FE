@@ -19,7 +19,7 @@ const customStyles = {
   },
 };
 
-function CompleteModal({ isOpen, closeModal, goToPage }) {
+function AlertModal({ isOpen, closeModal, goToPage, message }) {
   const handleModalClose = () => {
     closeModal();
     goToPage();
@@ -32,7 +32,7 @@ function CompleteModal({ isOpen, closeModal, goToPage }) {
       style={customStyles}
       contentLabel="Example Modal"
     >
-      <h2 className="text-3xl my-10 px-32">완료되었습니다.</h2>
+      <h2 className="text-3xl my-10 px-32">{message}</h2>
       <div className="h-0.5 bg-black w-full"></div>
       <button
         onClick={handleModalClose}
@@ -44,4 +44,4 @@ function CompleteModal({ isOpen, closeModal, goToPage }) {
   );
 }
 
-export default CompleteModal;
+export default AlertModal;

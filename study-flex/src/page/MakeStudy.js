@@ -2,7 +2,7 @@ import { React, useState } from "react";
 import { useForm } from "react-hook-form";
 import SearchInput from "../components/SearchInput";
 import { useNavigate } from "react-router-dom";
-import CompleteModal from "../components/CompleteModal";
+import AlertModal from "../components/AlertModal";
 
 const MakeStudy = () => {
   const { register, handleSubmit } = useForm();
@@ -227,10 +227,11 @@ const MakeStudy = () => {
         >
           스터디 등록하기
         </button>
-        <CompleteModal
+        <AlertModal
           isOpen={modalIsOpen}
           closeModal={closeModal}
           goToPage={goToPage}
+          message="완료되었습니다."
         />
       </div>
     </div>
