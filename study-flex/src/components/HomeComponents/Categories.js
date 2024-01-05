@@ -1,5 +1,6 @@
 import React from 'react';
 import { CiSquarePlus } from "react-icons/ci";
+import { Link } from 'react-router-dom';
 
 
 const Categories = () => {
@@ -13,7 +14,7 @@ const Categories = () => {
 
                 </div>
                 <div className='flex-1 grid grid-cols-4 gap-3 justify-items-center'>
-                    {Array(12).fill(0).map((icon, i) => <div className='text-center'>
+                    {Array(12).fill(0).map((icon, i) => <div key={i} className='text-center'>
                         <div className='bg-gray-200 rounded-full w-20 h-20'></div>
                         <div>{i}</div>
                     </div>
@@ -29,8 +30,8 @@ const Categories = () => {
             <div className='flex justify-around pt-6 font-bold'>
                 <div className='flex items-center'>
                     <CiSquarePlus size={30} />카테고리 선택하기</div>
-                <div className='flex items-center'>
-                    <CiSquarePlus size={30} />스터디 만들기</div>
+                <Link to="/makeStudy" className='flex items-center'>
+                    <CiSquarePlus size={30} />스터디 만들기</Link>
             </div>
         </div>
 
