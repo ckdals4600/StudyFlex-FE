@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import SearchInput from "../components/SearchInput";
 import Footer from "../components/Footer";
 import CustomCheckbox from "../components/StudyComponent/CustomCheckbox";
-import AuthorizedModal from "../components/AuthorizedModal";
+import AlertModal from "../components/AlertModal";
 
 const Study = () => {
   const { register, handleSubmit } = useForm();
@@ -167,10 +167,11 @@ const Study = () => {
           <img src="Vector.png" width="32px" height="32px"></img>
           <div>공지하기</div>
         </button>
-        <AuthorizedModal
+        <AlertModal
           isOpen={modalIsOpen}
           closeModal={closeModal}
           goToPage={goToPage}
+          message="팀장 전용 기능입니다."
         />
         <button className="w-1/2 grid justify-items-center">
           <img src="Siren.png" width="32px" height="32px"></img>
