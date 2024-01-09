@@ -4,8 +4,13 @@ import kakao from "../assets/icons/kakaotalk_sharing_btn_small.png";
 import naver from "../assets/icons/btnG_아이콘사각.png";
 import apple from "../assets/icons/appleid_button@2x.png";
 import Footer from "../components/Footer";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
+  const navigate = useNavigate();
+  const handleKakaoLogin = () => {
+    window.location.href = process.env.REACT_APP_KAKAO_URL;
+  };
   const {
     register,
     handleSubmit,
@@ -78,16 +83,23 @@ function Login() {
         </div>
         <div className="flex justify-center items-center gap-11 mt-10 mb-10">
           <img
+            onClick={handleKakaoLogin}
             src={kakao}
             alt="카카오톡 로그인"
-            className="md:w-12 w-10 rounded-full"
+            className="md:w-12 w-10 rounded-full hover:cursor-pointer"
           />
           <img
+            onClick={() => {
+              navigate("/undefined");
+            }}
             src={naver}
             alt="네이버 로그인"
             className="md:w-12 w-10 rounded-full"
           />
           <img
+            onClick={() => {
+              navigate("/undefined");
+            }}
             src={apple}
             alt="애플 로그인"
             className="md:w-12 w-10 rounded-full"
