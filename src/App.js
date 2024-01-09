@@ -14,6 +14,8 @@ import Register from "./page/Register";
 import Certify from "./page/Certify";
 import Announce from "./page/Announce";
 import Notfound from "./page/Notfound";
+import GetCode from "./page/GetCode";
+import Naver from "./components/Naver";
 
 function App() {
   return (
@@ -34,8 +36,11 @@ function App() {
         <Route path="/register/certify" element={<Certify />} />
         <Route path="/announce" element={<Announce />} />
         <Route path="/:studyNum/announce" element={<Announce />} />
-        <Route path="/:studyNum/writeAnnouncement" element={<WriteAnnouncement />} />
-
+        <Route
+          path="/:studyNum/writeAnnouncement"
+          element={<WriteAnnouncement />}
+        />
+        <Route path="/app/naver/callback/*" element={<Naver />} />
       </Routes>
     </div>
   );

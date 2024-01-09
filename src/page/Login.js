@@ -4,8 +4,23 @@ import kakao from "../assets/icons/kakaotalk_sharing_btn_small.png";
 import naver from "../assets/icons/btnG_아이콘사각.png";
 import apple from "../assets/icons/appleid_button@2x.png";
 import Footer from "../components/Footer";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
+  const navigate = useNavigate();
+  const STATE = "false";
+  const NAVER_AUTH_URL = `https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=${process.env.REACT_APP_NAVER_CLIENT_ID}&state=${STATE}&redirect_uri=${process.env.REACT_APP_NAVER_REDIRECT_URI}`;
+
+  const KAKAO_URL = `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${process.env.REACT_APP_KAKAO_KEY}&redirect_uri=${process.env.REACT_APP_KAKAO_URI}`;
+
+  const handleKakaoLogin = () => {
+    window.location.href = KAKAO_URL;
+  };
+
+  const handleNaver = () => {
+    window.location.href = NAVER_AUTH_URL;
+  };
+
   const {
     register,
     handleSubmit,
@@ -78,11 +93,13 @@ function Login() {
         </div>
         <div className="flex justify-center items-center gap-11 mt-10 mb-10">
           <img
+            onClick={handleKakaoLogin}
             src={kakao}
             alt="카카오톡 로그인"
-            className="md:w-12 w-10 rounded-full"
+            className="md:w-12 w-10 rounded-full hover:cursor-pointer"
           />
           <img
+            onClick={handleNaver}
             src={naver}
             alt="네이버 로그인"
             className="md:w-12 w-10 rounded-full"
