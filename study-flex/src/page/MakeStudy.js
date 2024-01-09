@@ -28,18 +28,30 @@ const MakeStudy = () => {
   const [duplicationCheckResult, setDuplicationCheckResult] = useState(null);
 
   const checkDuplication = async () => {
-    const response = await fetch(
-      `/app/studies/checkName?study_name=${studyName}`
-    );
+    try {
+      const response = await fetch(
+        `http://43.202.229.53:8080/app/studies/checkName?study_name=${studyName}`
+      );
 
-    if (response.status === 200) {
-      setDuplicationCheckResult("사용 가능합니다.");
-      console.log("성공", studyName);
-    } else if (response.status === 201) {
-      console.log("중복");
-      setDuplicationCheckResult("중복된 이름입니다.");
-    } else {
-      setDuplicationCheckResult("오류가 발생하였습니다.");
+      if (!response.ok) {
+        throw new Error("서버 응답 오류");
+      }
+
+      const data = await response.json();
+
+      console.log(data);
+
+      if (data.code === 1000) {
+        setDuplicationCheckResult("사용 가능합니다.");
+        console.log("성공", studyName);
+      } else if (data.code === 7001) {
+        console.log("중복");
+        setDuplicationCheckResult("중복된 이름입니다.");
+      } else {
+        setDuplicationCheckResult("오류가 발생하였습니다.");
+      }
+    } catch (error) {
+      console.error("API 요청 중 에러 발생:", error);
     }
   };
 
@@ -103,7 +115,7 @@ const MakeStudy = () => {
     );
     formData.append("targetWeek", weekCount);
 
-    const response = await fetch("/app/studies", {
+    const response = await fetch("http://43.202.229.53:8080/app/studies", {
       method: "POST",
       body: formData,
     });
