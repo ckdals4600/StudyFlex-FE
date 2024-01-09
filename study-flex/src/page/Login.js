@@ -8,9 +8,19 @@ import { useNavigate } from "react-router-dom";
 
 function Login() {
   const navigate = useNavigate();
+  const STATE = "false";
+  const NAVER_AUTH_URL = `https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=${process.env.REACT_APP_NAVER_CLIENT_ID}&state=${STATE}&redirect_uri=${process.env.REACT_APP_NAVER_REDIRECT_URI}`;
+
+  const KAKAO_URL = `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${process.env.REACT_APP_KAKAO_KEY}&redirect_uri=${process.env.REACT_APP_KAKAO_URI}`;
+
   const handleKakaoLogin = () => {
-    window.location.href = process.env.REACT_APP_KAKAO_URL;
+    window.location.href = KAKAO_URL;
   };
+
+  const handleNaver = () => {
+    window.location.href = NAVER_AUTH_URL;
+  };
+
   const {
     register,
     handleSubmit,
@@ -89,17 +99,12 @@ function Login() {
             className="md:w-12 w-10 rounded-full hover:cursor-pointer"
           />
           <img
-            onClick={() => {
-              navigate("/undefined");
-            }}
+            onClick={handleNaver}
             src={naver}
             alt="네이버 로그인"
             className="md:w-12 w-10 rounded-full"
           />
           <img
-            onClick={() => {
-              navigate("/undefined");
-            }}
             src={apple}
             alt="애플 로그인"
             className="md:w-12 w-10 rounded-full"
