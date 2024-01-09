@@ -1,5 +1,4 @@
 {
-  "proxy": "https://nid.naver.com",
   "name": "study-flex",
   "version": "0.1.0",
   "private": true,
@@ -12,7 +11,6 @@
     "react-hook-form": "^7.49.2",
     "react-icons": "^4.12.0",
     "react-modal": "^3.16.1",
-    "react-naver-login": "^0.1.4",
     "react-router-dom": "^6.21.1",
     "react-scripts": "5.0.1",
     "styled-components": "^6.1.6",

@@ -14,7 +14,6 @@ import Register from "./page/Register";
 import Certify from "./page/Certify";
 import Announce from "./page/Announce";
 import Notfound from "./page/Notfound";
-import GetCode from "./page/GetCode";
 import Naver from "./components/Naver";
 
 function App() {
