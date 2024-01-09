@@ -27,7 +27,7 @@ const ranks = [
 ]
 
 const Wrap = tw.div`
-flex flex-col items-center
+flex flex-col items-center h-full
 `
 const TeamRank = () => {
     return (
@@ -45,7 +45,8 @@ const TeamRank = () => {
                                 🔥<span>{item.progress}%</span>
                             </Wrap>
                             <Wrap>
-                                👥<span>{item.membersNum}명</span>
+                                <img src="imgs/rankLogos/people.png" />
+                                <span>{item.membersNum}명</span>
                             </Wrap>
                             <Wrap>
                                 🔥<span>{item.category}</span>
