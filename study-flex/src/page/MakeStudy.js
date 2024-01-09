@@ -1,4 +1,4 @@
-import { React, useState } from "react";
+import { React, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import SearchInput from "../components/SearchInput";
 import { useNavigate } from "react-router-dom";
@@ -10,19 +10,38 @@ const MakeStudy = () => {
     console.log(data);
   };
 
-  const [mainImg, setMainImg] = useState("");
-  const [tempImg, setTempImg] = useState("");
+  const [mainImg, setMainImg] = useState(null);
+  const [tempImgURL, setTempImgURL] = useState("");
+  const [tempImgFile, setTempImgFile] = useState(null);
+
   const setPreviewing = (event) => {
+    var file = event.target.files[0];
     var reader = new FileReader();
+
     reader.onload = function (event) {
-      setTempImg(event.target.result);
+      setTempImgURL(event.target.result);
     };
-    reader.readAsDataURL(event.target.files[0]);
+
+    reader.readAsDataURL(file);
+    setTempImgFile(file);
   };
 
   const confirmImg = () => {
-    setMainImg(tempImg);
+    //console.log("confirmImg called");
   };
+
+  useEffect(() => {
+    // tempImgFile이 업데이트되면 mainImg를 설정
+    if (tempImgFile) {
+      setMainImg(tempImgFile);
+    }
+  }, [tempImgFile]);
+
+  useEffect(() => {
+    // mainImg가 업데이트되면 로그 출력
+    console.log(mainImg);
+    console.log(mainImg instanceof File);
+  }, [mainImg]);
 
   const [studyName, setStudyName] = useState("");
   const [duplicationCheckResult, setDuplicationCheckResult] = useState(null);
@@ -39,7 +58,7 @@ const MakeStudy = () => {
 
       const data = await response.json();
 
-      console.log(data);
+      console.dir(data);
 
       if (data.code === 1000) {
         setDuplicationCheckResult("사용 가능합니다.");
@@ -104,29 +123,37 @@ const MakeStudy = () => {
       alert("카테고리를 선택해주세요.");
       return false;
     }
+
     const formData = new FormData();
-    formData.append("thumbnail", mainImg);
-    formData.append("memberId", null);
-    formData.append("studyName", studyName);
-    formData.append("participantCount", participantCount);
+    formData.append("thumbnail_url", mainImg);
+    formData.append("member_id", "김이안");
+    formData.append("study_name", studyName);
+    formData.append("max_members", participantCount);
     formData.append(
-      "categoryName",
+      "category_name",
       categories.find((category) => category.selected).name
     );
-    formData.append("targetWeek", weekCount);
+    formData.append("target_week", weekCount);
+
+    console.dir(formData);
 
     const response = await fetch("http://43.202.229.53:8080/app/studies", {
       method: "POST",
       body: formData,
+      headers: { "Content-Type": "multipart/form-data" },
     });
 
     if (response.ok) {
       console.log("성공");
+      for (let pair of formData.entries()) {
+        console.log(pair[0] + ", " + typeof pair[1]);
+      }
     } else {
       console.log("실패");
       for (let pair of formData.entries()) {
-        console.log(pair[0] + ", " + pair[1]);
+        console.log(pair[0] + ", " + typeof pair[1]);
       }
+      return false;
     }
 
     return true;
@@ -156,7 +183,7 @@ const MakeStudy = () => {
       <div className="flex items-center mb-10">
         <img
           alt="대표사진"
-          src={tempImg || "defaultImg.png"}
+          src={tempImgURL || "defaultImg.png"}
           className="w-52 h-32 object-cover ml-2"
         />
         <label
@@ -242,7 +269,7 @@ const MakeStudy = () => {
       <div className="mt-16 font-bold mb-5 grid justify-items-center">
         <button
           onClick={async () => {
-            if (await submitStudy()) {
+            if ((await submitStudy()) === true) {
               openModal();
             }
           }}
