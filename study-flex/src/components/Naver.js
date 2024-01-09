@@ -17,7 +17,7 @@ export default function NaverLogin() {
       .then((res) => {
         if (res.data.access_token) {
           localStorage.setItem("userToken", res.data.access_token);
-          navigate("/");
+          navigate("/mypage");
         }
       })
       .catch((e) => console.log(e));

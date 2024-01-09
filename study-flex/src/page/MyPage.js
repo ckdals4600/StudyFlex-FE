@@ -1,7 +1,16 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Person from "../assets/icons/personIcon.svg";
+import { useCookies } from "react-cookie";
 
 const MyPage = () => {
+  const [cookies, setCookie] = useCookies(["nToken"]);
+  useEffect(() => {
+    if (localStorage.userToken) {
+      setCookie(localStorage.userToken);
+    }
+
+    console.log("token", cookies);
+  }, []);
   return (
     <div className="sm:px-10 md:px-56 mx-2 py-5 flex flex-col">
       <div className="md:w-full flex justify-start gap-2 items-center">
