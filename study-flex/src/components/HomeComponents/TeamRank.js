@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { cls } from '../Header';
 import tw from "tailwind-styled-components";
-
+import axios from "axios";
 const ranks = [
     {
         rank: 1,
@@ -30,12 +30,24 @@ const Wrap = tw.div`
 flex flex-col items-center h-full
 `
 const TeamRank = () => {
+    useEffect(() => {
+        axios.get(`${process.env.REACT_APP_BASE_URL}/app/ranking`, {
+            headers: {
+                Authorization: `Bearer ${"dkjfsljdfkls"}`,
+            }
+        })
+            .then(res => {
+                console.log(res)
+
+            })
+            .catch(err => console.log(err))
+    }, [])
     return (
         <div>
             <span className='font-bold'>Team Rank</span>
             <div className='flex shadow-md'>
-                {ranks.map(item =>
-                    <div className={cls('border p-2 w-full ', item.rank !== 1 ? "border-l-0" : "")}>
+                {ranks.map((item, i) =>
+                    <div key={i} className={cls('border p-2 w-full ', item.rank !== 1 ? "border-l-0" : "")}>
                         <div className='font-bold border-b'>
                             <div>{item.rank}st</div>
                             <div className='text-center'>-{item.title}-</div>

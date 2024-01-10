@@ -28,8 +28,8 @@ const Categories = () => {
                 </div>
                 <div className='flex-1 grid grid-cols-4 gap-3 justify-items-center'>
                     {icons.map((icon, i) =>
-                        <div className='text-center py-2'>
-                            <div key={i} className='text-center bg-gray-100 h-14 w-14 rounded-full flex justify-center items-center  '>
+                        <div key={i} className='text-center py-2'>
+                            <div className='text-center bg-gray-100 h-14 w-14 rounded-full flex justify-center items-center  '>
                                 <img src={`imgs/homeCateLogos/${icon.id}.png`} className='rounded-full object-fill' />
                             </div>
                             <div className='font-bold text-xs sm:text-sm'>{icon.name}</div>
