@@ -14,7 +14,6 @@ function Login() {
     handleSubmit,
     formState: { errors },
   } = useForm();
-  const onSubmit = (data) => console.dir(data);
   const [cookies, setCookies] = useCookies();
   const onSubmit = (data) => {
     axios
