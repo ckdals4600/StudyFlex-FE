@@ -1,9 +1,14 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import Footer from "../components/Footer";
 import SearchInput from "../components/SearchInput";
+import { useCookies } from "react-cookie";
 
 const Certify = () => {
+  const [cookies, setCookie] = useCookies(["n"]);
+  useEffect(() => {
+    console.log(cookies);
+  }, []);
   const {
     register,
     handleSubmit,

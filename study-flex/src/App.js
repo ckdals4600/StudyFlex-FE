@@ -39,7 +39,6 @@ function App() {
           path="/:studyNum/writeAnnouncement"
           element={<WriteAnnouncement />}
         />
-        <Route path="/app/naver/callback/*" element={<Naver />} />
       </Routes>
     </div>
   );

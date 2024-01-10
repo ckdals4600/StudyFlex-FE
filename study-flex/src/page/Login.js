@@ -1,32 +1,34 @@
-import React from "react";
 import { useForm } from "react-hook-form";
-import kakao from "../assets/icons/kakaotalk_sharing_btn_small.png";
-import naver from "../assets/icons/btnG_아이콘사각.png";
 import apple from "../assets/icons/appleid_button@2x.png";
 import Footer from "../components/Footer";
+import Kakao from "../components/Kakao";
+import Naver from "../components/Naver";
+import axios from "axios";
+import { useCookies } from "react-cookie";
 import { useNavigate } from "react-router-dom";
 
 function Login() {
-  const navigate = useNavigate();
-  const STATE = "false";
-  const NAVER_AUTH_URL = `https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=${process.env.REACT_APP_NAVER_CLIENT_ID}&state=${STATE}&redirect_uri=${process.env.REACT_APP_NAVER_REDIRECT_URI}`;
-
-  const KAKAO_URL = `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${process.env.REACT_APP_KAKAO_KEY}&redirect_uri=${process.env.REACT_APP_KAKAO_URI}`;
-
-  const handleKakaoLogin = () => {
-    window.location.href = KAKAO_URL;
-  };
-
-  const handleNaver = () => {
-    window.location.href = NAVER_AUTH_URL;
-  };
-
+  const navigate = useNavigate(["userToken"]);
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
-  const onSubmit = (data) => console.log(data);
+  const [cookies, setCookies] = useCookies();
+  const onSubmit = (data) => {
+    axios
+      .post("http://43.202.229.53:8080/app/member/login", {
+        email: `${data.id}`,
+        password: `${data.pw}`,
+      })
+      .then((res) => {
+        if (res.data.is_success) {
+          setCookies("userToken", res.data.result);
+          navigate("/mypage");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
   return (
     <div className="sm:px-10 mx-2 py-5 flex flex-col justify-center items-center">
       <form
@@ -39,7 +41,7 @@ function Login() {
           </div>
           <input
             placeholder="ID"
-            {...register("id", { required: true, maxLength: 20 })}
+            {...register("id", { required: true })}
             aria-invalid={errors.id ? "true" : "false"}
             className="border-2 border-gray-400 border-solid pl-5 sm:h-10 md:h-15 w-full sm:text-xl md:text-2xl focus:outline-mainColor"
           />
@@ -55,7 +57,7 @@ function Login() {
             placeholder="PW"
             type="password"
             className="border-2 border-gray-400 border-solid pl-5 sm:h-10 md:h-15 w-full md:text-2xl focus:outline-mainColor"
-            {...register("pw", { pattern: /^[A-Za-z]+$/i })}
+            {...register("pw", { required: true })}
             aria-invalid={errors.pw ? "true" : "false"}
           />
           {errors.id?.type === "required" && (
@@ -92,18 +94,8 @@ function Login() {
           SNS로 로그인
         </div>
         <div className="flex justify-center items-center gap-11 mt-10 mb-10">
-          <img
-            onClick={handleKakaoLogin}
-            src={kakao}
-            alt="카카오톡 로그인"
-            className="md:w-12 w-10 rounded-full hover:cursor-pointer"
-          />
-          <img
-            onClick={handleNaver}
-            src={naver}
-            alt="네이버 로그인"
-            className="md:w-12 w-10 rounded-full"
-          />
+          <Kakao />
+          <Naver />
           <img
             src={apple}
             alt="애플 로그인"

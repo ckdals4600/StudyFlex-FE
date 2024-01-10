@@ -1,7 +1,10 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import naver from "../assets/icons/btnG_아이콘사각.png";
+
 import { HashLoader } from "react-spinners";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useCookies } from "react-cookie";
 
 export default function NaverLogin() {
   const navigate = useNavigate();
@@ -9,27 +12,21 @@ export default function NaverLogin() {
   const searchParams = new URLSearchParams(location.search);
   const code = searchParams.get("code");
 
-  const getToken = () => {
+  const getAccessToken = () => {
     axios
-      .get(
-        `/oauth2.0/token?grant_type=authorization_code&client_id=${process.env.REACT_APP_NAVER_CLIENT_ID}&client_secret=${process.env.REACT_APP_NAVER_Client_SECRET}&code=${code}`
-      )
-      .then((res) => {
-        if (res.data.access_token) {
-          localStorage.setItem("userToken", res.data.access_token);
-          navigate("/mypage");
-        }
-      })
+      .get(`${process.env.REACT_APP_BASE_URL}/app/naver/login`)
+      .then((res) => (window.location.href = res.data.naverUrl))
       .catch((e) => console.log(e));
   };
 
-  useEffect(() => {
-    getToken();
-  }, []);
-
   return (
-    <div className="w-screen h-screen flex justify-center items-center">
-      <HashLoader color="#B4E42A" />
-    </div>
+    <>
+      <img
+        onClick={getAccessToken}
+        src={naver}
+        alt="네이버 로그인"
+        className="md:w-12 w-10 rounded-full"
+      />
+    </>
   );
 }
