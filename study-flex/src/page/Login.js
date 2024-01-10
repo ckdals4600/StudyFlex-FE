@@ -26,7 +26,7 @@ function Login() {
     handleSubmit,
     formState: { errors },
   } = useForm();
-  const onSubmit = (data) => console.log(data);
+  const onSubmit = (data) => console.dir(data);
   return (
     <div className="sm:px-10 mx-2 py-5 flex flex-col justify-center items-center">
       <form
