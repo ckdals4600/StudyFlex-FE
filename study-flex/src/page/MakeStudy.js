@@ -1,5 +1,6 @@
 import { React, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import axios from "axios";
 import SearchInput from "../components/SearchInput";
 import { useNavigate } from "react-router-dom";
 import AlertModal from "../components/AlertModal";
@@ -48,16 +49,16 @@ const MakeStudy = () => {
 
   const checkDuplication = async () => {
     try {
-      const response = await fetch(
-        `http://43.202.229.53:8080/app/studies/checkName?study_name=${studyName}`
+      const response = await axios.get(
+        `${process.env.REACT_APP_BASE_URL}/app/studies/checkName`,
+        {
+          params: {
+            study_name: studyName,
+          },
+        }
       );
 
-      if (!response.ok) {
-        throw new Error("서버 응답 오류");
-      }
-
-      const data = await response.json();
-
+      const data = response.data;
       console.dir(data);
 
       if (data.code === 1000) {
@@ -124,6 +125,9 @@ const MakeStudy = () => {
       return false;
     }
 
+    const token = localStorage.getItem("userToken");
+    console.log(token);
+
     const formData = new FormData();
     formData.append("thumbnail_url", mainImg);
     formData.append("member_id", "김이안");
@@ -135,28 +139,35 @@ const MakeStudy = () => {
     );
     formData.append("target_week", weekCount);
 
-    console.dir(formData);
+    try {
+      const response = await axios.post(
+        `${process.env.REACT_APP_BASE_URL}/app/studies`,
+        formData,
+        {
+          headers: {
+            "Content-Type": "application/json",
+            accept: "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
-    const response = await fetch("http://43.202.229.53:8080/app/studies", {
-      method: "POST",
-      body: formData,
-      headers: { "Content-Type": "multipart/form-data" },
-    });
+      if (response.status === 200) {
+        console.log("성공");
+      } else {
+        console.log("실패");
+      }
 
-    if (response.ok) {
-      console.log("성공");
+      // FormData 내용을 콘솔에 출력
       for (let pair of formData.entries()) {
         console.log(pair[0] + ", " + typeof pair[1]);
       }
-    } else {
-      console.log("실패");
-      for (let pair of formData.entries()) {
-        console.log(pair[0] + ", " + typeof pair[1]);
-      }
+
+      return true;
+    } catch (error) {
+      console.error("오류 발생: ", error);
       return false;
     }
-
-    return true;
   };
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
