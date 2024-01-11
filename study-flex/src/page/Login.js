@@ -6,6 +6,8 @@ import Naver from "../components/Naver";
 import axios from "axios";
 import { useCookies } from "react-cookie";
 import { useNavigate } from "react-router-dom";
+import { useRecoilState } from "recoil";
+import { EmailState } from "../components/atom";
 
 function Login() {
   const navigate = useNavigate(["userToken"]);
@@ -15,6 +17,7 @@ function Login() {
     formState: { errors },
   } = useForm();
   const [cookies, setCookies] = useCookies();
+  const [email, setEmail] = useRecoilState(EmailState);
   const onSubmit = (data) => {
     axios
       .post("http://43.202.229.53:8080/app/member/login", {
@@ -23,8 +26,10 @@ function Login() {
       })
       .then((res) => {
         if (res.data.is_success) {
-          const result = res.data.result
-          setCookies("userToken", result.split(" ")[1]);
+          const result = res.data.result;
+          setCookies("userToken", result.token.split(" ")[1]);
+          console.log(result.email);
+          setEmail(result.email);
           navigate("/mypage");
         }
       })
