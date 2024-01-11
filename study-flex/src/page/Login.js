@@ -33,7 +33,7 @@ function Login() {
           setEmail(result.email);
           navigate("/mypage");
         } else {
-          alert("로그인 정보를 확인해주세요.");
+          alert("로그인에 실패했습니다.");
         }
       })
       .catch((e) => console.log(e));
