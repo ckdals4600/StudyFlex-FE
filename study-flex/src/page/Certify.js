@@ -13,7 +13,7 @@ const Certify = () => {
   const onValid = (data) => console.log(data);
 
   return (
-    <div className="sm:px-20 md:px-56 mx-2 py-5">
+    <div className="sm:px-20 md:px-56 mx-2 py-5 px-5">
       <SearchInput />
 
       <div className="mt-10 pb-10">

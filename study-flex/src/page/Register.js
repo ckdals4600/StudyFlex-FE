@@ -19,7 +19,7 @@ const Register = () => {
     console.log(isChecked);
   };
   return (
-    <div className="sm:px-20 md:px-56 mx-2 py-5">
+    <div className="sm:px-20 md:px-56 mx-2 py-5 px-5">
       <form
         onSubmit={handleSubmit(onValid)}
         className="relative flex items-center"
