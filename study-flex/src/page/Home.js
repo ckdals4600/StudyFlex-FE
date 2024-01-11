@@ -6,11 +6,14 @@ import TeamRank from '../components/HomeComponents/TeamRank';
 import StudySlider from '../components/HomeComponents/StudySlider';
 import Footer from '../components/Footer';
 import SearchInput from '../components/SearchInput';
+import { useRecoilValue } from 'recoil';
+import { loginState } from '../components/atom';
 // Import Swiper React components
 
 
 const Home = () => {
     const { register, handleSubmit, reset, } = useForm()
+
 
     const onValid = (data) => {
         console.log(data)
@@ -20,7 +23,8 @@ const Home = () => {
             <div className=' md:w-[768px] '>
                 <SearchInput />
                 <div className='py-3'>
-                    <span>누구누구님</span>
+
+
                     <MainSlider />
                 </div>
                 <div className='py-5'>
