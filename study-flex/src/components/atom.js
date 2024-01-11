@@ -1,4 +1,8 @@
+import React from "react";
 import { atom } from "recoil";
+import { recoilPersist } from "recoil-persist";
+
+const { persistAtom } = recoilPersist();
 
 export const loginState = atom({
   key: "loginState",
@@ -7,5 +11,6 @@ export const loginState = atom({
 
 export const EmailState = atom({
   key: "emailState",
-  default: false,
+  default: "",
+  effects_UNSTABLE: [persistAtom],
 });
