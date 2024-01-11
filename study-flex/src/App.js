@@ -18,6 +18,7 @@ import Naver from "./components/Naver";
 import { useRecoilValue } from "recoil";
 import { loginState } from "./components/atom";
 import KakaoLogin from "./components/KakaoLogin";
+import NaverLogin from "./components/NaverLogin";
 
 function App() {
   return (
@@ -46,7 +47,7 @@ function App() {
         <Route path="/register/certify" element={<Certify />} />
         <Route path="/announce" element={<Announce />} />
 
-        <Route path="/app/naver/callback/*" element={<Naver />} />
+        <Route path="/app/naver/callback/*" element={<NaverLogin />} />
 
         <Route path="/:studyNum/announce" element={<Announce />} />
         <Route

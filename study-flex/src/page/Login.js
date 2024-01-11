@@ -32,6 +32,8 @@ function Login() {
           console.log(result.email);
           setEmail(result.email);
           navigate("/mypage");
+        } else {
+          alert("로그인에 실패했습니다.");
         }
       })
       .catch((e) => console.log(e));
