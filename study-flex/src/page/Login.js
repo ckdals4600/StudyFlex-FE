@@ -23,7 +23,8 @@ function Login() {
       })
       .then((res) => {
         if (res.data.is_success) {
-          setCookies("userToken", res.data.result);
+          const result = res.data.result
+          setCookies("userToken", result.split(" ")[1]);
           navigate("/mypage");
         }
       })

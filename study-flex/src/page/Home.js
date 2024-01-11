@@ -8,12 +8,14 @@ import Footer from '../components/Footer';
 import SearchInput from '../components/SearchInput';
 import { useRecoilValue } from 'recoil';
 import { loginState } from '../components/atom';
+import { getCookie } from '../components/Cookie';
 // Import Swiper React components
 
 
 const Home = () => {
     const { register, handleSubmit, reset, } = useForm()
-
+    const token = getCookie("userToken")
+    console.log(token)
 
     const onValid = (data) => {
         console.log(data)
