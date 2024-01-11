@@ -1,7 +1,14 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Person from "../assets/icons/personIcon.svg";
+import { useCookies } from "react-cookie";
+import { useNavigate } from "react-router-dom";
 
 const MyPage = () => {
+  const [cookies] = useCookies();
+  const navigate = useNavigate();
+  useEffect(() => {
+    console.log(cookies);
+  }, []);
   return (
     <div className="sm:px-10 md:px-56 mx-2 py-5 flex flex-col">
       <div className="md:w-full flex justify-start gap-2 items-center">
@@ -28,7 +35,14 @@ const MyPage = () => {
           <div className="text-lg font-bold  border-b-2 py-2">
             비밀번호 변경
           </div>
-          <div className="text-lg font-bold  border-b-2 py-2">내 스터디</div>
+          <div
+            className="text-lg font-bold  border-b-2 py-2"
+            onClick={() => {
+              navigate("/");
+            }}
+          >
+            내 스터디
+          </div>
         </div>
         <div>
           <div className="text-2xl font-bold border-b-2 py-2">이용안내</div>

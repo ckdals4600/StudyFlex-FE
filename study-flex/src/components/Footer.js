@@ -11,7 +11,7 @@ const Footer = () => {
       </div>
       <div>
         {texts.map((text, i) => (
-          <span className={cls("px-5", i === 3 ? "" : "border-r border-black")}>
+          <span key={i} className={cls("px-5", i === 3 ? "" : "border-r border-black")}>
             {text}
           </span>
         ))}

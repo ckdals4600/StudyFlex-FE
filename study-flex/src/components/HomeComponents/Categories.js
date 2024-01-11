@@ -2,7 +2,20 @@ import React from 'react';
 import { CiSquarePlus } from "react-icons/ci";
 import { Link } from 'react-router-dom';
 
-
+const icons = [
+    { id: 1, name: "독서" },
+    { id: 2, name: "자격증" },
+    { id: 3, name: "회화" },
+    { id: 4, name: "음악" },
+    { id: 5, name: "코딩" },
+    { id: 6, name: "패션" },
+    { id: 7, name: "토익" },
+    { id: 8, name: "운동" },
+    { id: 9, name: "외국어" },
+    { id: 10, name: "전공" },
+    { id: 11, name: "경제" },
+    { id: 12, name: "시험기간" },
+]
 const Categories = () => {
     return (
         <div>
@@ -14,10 +27,13 @@ const Categories = () => {
 
                 </div>
                 <div className='flex-1 grid grid-cols-4 gap-3 justify-items-center'>
-                    {Array(12).fill(0).map((icon, i) => <div key={i} className='text-center'>
-                        <div className='bg-gray-200 rounded-full w-20 h-20'></div>
-                        <div>{i}</div>
-                    </div>
+                    {icons.map((icon, i) =>
+                        <div key={i} className='text-center py-2'>
+                            <div className='text-center bg-gray-100 h-14 w-14 rounded-full flex justify-center items-center  '>
+                                <img src={`imgs/homeCateLogos/${icon.id}.png`} className='rounded-full object-fill' />
+                            </div>
+                            <div className='font-bold text-xs sm:text-sm'>{icon.name}</div>
+                        </div>
                     )}
                 </div>
                 <div>

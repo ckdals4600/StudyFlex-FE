@@ -1,57 +1,71 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { cls } from '../Header';
 import tw from "tailwind-styled-components";
+import axios from "axios";
+import { getCookie } from '../Cookie';
 
-const ranks = [
-    {
-        rank: 1,
-        title: "코딩코딩공부",
-        progress: "75",
-        membersNum: "10",
-        category: "코딩"
-    },
-    {
-        rank: 2,
-        title: "코딩코딩공부",
-        progress: "75",
-        membersNum: "10",
-        category: "코딩"
-    },
-    {
-        rank: 3,
-        title: "코딩코딩공부",
-        progress: "75",
-        membersNum: "10",
-        category: "코딩"
-    },
-]
 
 const Wrap = tw.div`
-flex flex-col items-center
+flex flex-col items-center h-full
 `
 const TeamRank = () => {
+    const token = getCookie("userToken")
+    const [data, setData] = useState([])
+
+    useEffect(() => {
+        axios.get(`${process.env.REACT_APP_BASE_URL}/app/studies/ranking`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            }
+        })
+            .then(res => {
+                console.log(res)
+                const result = res.data?.result ? res.data?.result : []
+                if (result.length !== 3) {
+                    const temp = {
+                        rank: "",
+                        teamName: "진행중인 스터디가 없습니다",
+                        progressRate: "",
+                        members: "",
+                        category: ""
+                    };
+                    // 함수형 업데이트 패턴을 사용하여 이전 상태를 업데이트
+                    setData(prev => [...prev, ...Array(3 - result.length).fill(temp)]);
+                } else {
+                    setData(result);
+                }
+
+                //setData(result)
+            })
+            .catch(err => console.log(err))
+    }, [])
     return (
         <div>
-            <span className='font-bold'>Team Rank</span>
-            <div className='flex shadow-md'>
-                {ranks.map(item =>
-                    <div className={cls('border p-2 w-full ', item.rank !== 1 ? "border-l-0" : "")}>
+            <span className='font-bold flex items-center'><img src='imgs/Crown.png' className='mr-2' />Team Rank</span>
+            <div className='grid grid-cols-3 shadow-md border h-40'>
+                {data?.map((item, i) => item.rank !== "" ?
+                    <div key={i} className={cls(' p-2 w-full ', item.rank !== 3 ? "border-r" : "")}>
                         <div className='font-bold border-b'>
                             <div>{item.rank}st</div>
-                            <div className='text-center'>-{item.title}-</div>
+                            <div className='text-center'>-{item.teamName}-</div>
                         </div>
                         <div className='flex justify-between py-3 text-lg'>
                             <Wrap>
-                                🔥<span>{item.progress}%</span>
+                                🔥<span>{item.progressRate}%</span>
                             </Wrap>
                             <Wrap>
-                                👥<span>{item.membersNum}명</span>
+                                <img src="imgs/rankLogos/people.png" />
+                                <span>{item.members}명</span>
                             </Wrap>
                             <Wrap>
                                 🔥<span>{item.category}</span>
                             </Wrap>
                         </div>
+                    </div> :
+                    <div key={i} className='flex justify-center items-center border-r '>
+                        진행중인 스터디가 없습니다.
                     </div>
+
                 )}
             </div>
         </div>

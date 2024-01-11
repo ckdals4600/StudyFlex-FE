@@ -1,15 +1,86 @@
-import React from 'react';
+import axios from 'axios';
+import React, { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { EffectCoverflow, Pagination } from 'swiper/modules';
 
+import 'swiper/css';
+import 'swiper/css/effect-coverflow';
+import 'swiper/css/pagination';
+
+import "./style.css"
+
+const result = [
+    {
+        "studyId": 1,
+        "studyName": "파이썬 마스터",
+        "thumbnailUrl":
+            "https://example.com/images/study-python-thumbnail.jpg",
+        "studyStatus": "모집중",
+        "maxMembers": 5,
+        "currentMembers": 3
+    },
+    {
+        "studyId": 2,
+        "studyName": "자바 프로그래밍",
+        "thumbnailUrl":
+            "https://example.com/images/study-java-thumbnail.jpg",
+        "studyStatus": "모집중",
+        "maxMembers": 4,
+        "currentMembers": 2
+    },]
 const StudySlider = ({ isNew }) => {
     const title = isNew ? "새로 등록된 스터디에요" : "현재 모집 중인 스터디에요"
+    const url = isNew ? "/app/studies/latest" : "app/studies/open"
+
+    const [data, setData] = useState()
+
+    useEffect(() => {
+        axios.get(`${process.env.REACT_APP_BASE_URL}${url}`).then(res => {
+            console.log(res)
+            setData(res.data.reult)
+
+        }).catch(err => console.log(err))
+    }, [])
     return (
-        <div>
+        <div className=' relative w-full'>
             <span className='font-bold'>{title}</span>
-            <Swiper >
-                <SwiperSlide>Slide 1</SwiperSlide>
-                <SwiperSlide>Slide 2</SwiperSlide>
-                <SwiperSlide>Slide 3</SwiperSlide>
+            <Swiper
+                slidesPerView={3}
+                effect={'coverflow'}
+                grabCursor={true}
+                centeredSlides={true}
+                coverflowEffect={{
+                    rotate: 50,
+                    depth: 100,
+                    modifier: 1,
+                    slideShadows: false,
+                }}
+                modules={[EffectCoverflow]}
+            > {
+                    result === undefined ?
+                        <SwiperSlide>
+                            진행 중인 스터디가 없습니다.
+                        </SwiperSlide>
+                        : result.map((item, i) =>
+                            <SwiperSlide className=' bg-white rounded-lg' key={i}>
+                                <div className='absolute top-0 space-y-4 w-full'>
+                                    <img src="imgs/python.png" className='rounded-t-lg  w-full h-32 object-cover border-b' />
+                                    <div className='flex items-end justify-between px-1'>
+                                        <div className='flex flex-col font-bold'>
+                                            <span>{item.studyName}</span>
+                                            <span>참여 인원: ({item.currentMembers}/{item.maxMembers}) 명</span>
+                                        </div>
+                                        <button className='btn btn-xs bg-mainColor hover:bg-mainColor text-xs h-auto ' >{item.studyStatus}</button>
+                                    </div>
+                                </div>
+
+
+
+
+                            </SwiperSlide>
+                        )
+
+                }
             </Swiper>
         </div>
     );
