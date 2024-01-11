@@ -4,10 +4,11 @@ import axios from "axios";
 import SearchInput from "../components/SearchInput";
 import { useNavigate } from "react-router-dom";
 import AlertModal from "../components/AlertModal";
+import { getCookie } from "../components/Cookie";
 
 const MakeStudy = () => {
-  const token =
-    "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJnZ3NvbmcwMzI4QG5hdmVyLmNvbSIsImF1dGgiOiJST0xFX1VTRVIiLCJleHAiOjE3MDQ4OTQ5OTR9.TE1GRniqbAl5AjEvLZUX8BIknhPhPB9JNN2UfpGjZlvuWpYB63d5iDaO0utR1DCpRDls_J-D2S8fGIkNV_A77g";
+  const token = getCookie("userToken");
+  //console.log(token);
 
   const { register, handleSubmit } = useForm();
   const onValid = (data) => {
@@ -36,10 +37,16 @@ const MakeStudy = () => {
 
   useEffect(() => {
     // tempImgFile이 업데이트되면 mainImg를 설정
-    if (tempImgURL) {
-      setMainImg(tempImgURL);
+    if (tempImgFile) {
+      setMainImg(tempImgFile);
     }
-  }, [tempImgURL]);
+  }, [tempImgFile]);
+
+  useEffect(() => {
+    // mainImg가 업데이트되면 로그 출력
+    console.log(mainImg);
+    console.log(mainImg instanceof File);
+  }, [mainImg]);
 
   const [studyName, setStudyName] = useState("");
   const [duplicationCheckResult, setDuplicationCheckResult] = useState(null);
@@ -108,7 +115,7 @@ const MakeStudy = () => {
 
   useEffect(() => {
     const selected = categories.find((category) => category.selected);
-    setSelectedCategory(selected ? selected.id : null);
+    setSelectedCategory(selected ? selected.name : null);
   }, [categories]);
 
   const [weekCount, setWeekCount] = useState(1);
@@ -133,42 +140,36 @@ const MakeStudy = () => {
     console.log(mainImg);
     console.log(selectedCategory);
 
-    const studyData = {
-      studyId: uuid.v4(),
+    /*const studyData = {
+      //studyId: uuid.v4(),
       thumbnailUrl: mainImg, // "thumbnail_url" 대신 "thumbnailUrl" 사용
-      memberId: "ggsong0328@naver.com",
+      memberId: "admin0312",
       studyName: studyName, // "study_name" 대신 "studyName" 사용
       maxMembers: participantCount, // "max_members" 대신 "maxMembers" 사용
       categoryName: categories.find((category) => category.selected).name, // "category_name" 대신 "categoryName" 사용
       targetWeek: weekCount, // "target_week" 대신 "targetWeek" 사용
     };
-    console.log(studyData.studyId);
+    //console.log(studyData.studyId);
+    */
 
-    /*var json = JSON.stringify({
-      member_id: "김이안",
-      study_name: studyName,
-      max_members: participantCount,
-      category_name: categories.find((category) => category.selected).name,
-      target_week: weekCount,
-    });
-
-    //const formData = new FormData();
-    //const blob = new Blob([json], { type: "application/json" });
-    //formData.append("thumbnail_url", mainImg);
-    //formData.append("body", blob);
-    //formData.append("member_id", "김이안");
-    //formData.append("study_name", studyName);
-    //formData.append("max_members", participantCount);
-    /*formData.append(
-      "category_name",
+    const formData = new FormData();
+    formData.append("thumbnailUrl", mainImg);
+    formData.append(
+      "memberId",
+      new Blob([JSON.stringify("admin0312")], { type: "application/json " })
+    );
+    formData.append("studyName", studyName);
+    formData.append("maxMembers", participantCount);
+    formData.append(
+      "categoryName",
       categories.find((category) => category.selected).name
-    );*/
-    //formData.append("target_week", weekCount);
+    );
+    formData.append("targetWeek", weekCount);
 
     try {
       const response = await axios.post(
         `${process.env.REACT_APP_BASE_URL}/app/studies`,
-        studyData,
+        formData,
         {
           headers: {
             accept: "application/json",
@@ -191,7 +192,7 @@ const MakeStudy = () => {
       return true;
     } catch (error) {
       console.error("오류 발생: ", error);
-      console.log(studyData);
+      console.log(formData);
       return false;
     }
   };
