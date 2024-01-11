@@ -17,9 +17,9 @@ import Notfound from "./page/Notfound";
 import Naver from "./components/Naver";
 import { useRecoilValue } from "recoil";
 import { loginState } from "./components/atom";
+import KakaoLogin from "./components/KakaoLogin";
 
 function App() {
-
   return (
     <div className="flex flex-col h-screen">
       <Header />
@@ -27,7 +27,6 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/*" element={<Notfound />} />
         <Route path="/serviceInfo" element={<ServiceInfo />} />
-
 
         <Route path="/makeStudy" element={<MakeStudy />} />
         <Route path="/signin" element={<Login />} />
@@ -47,7 +46,6 @@ function App() {
         <Route path="/register/certify" element={<Certify />} />
         <Route path="/announce" element={<Announce />} />
 
-
         <Route path="/app/naver/callback/*" element={<Naver />} />
 
         <Route path="/:studyNum/announce" element={<Announce />} />
@@ -55,7 +53,7 @@ function App() {
           path="/:studyNum/writeAnnouncement"
           element={<WriteAnnouncement />}
         />
-
+        <Route path="/app/member/kakao/callback/*" element={<KakaoLogin />} />
       </Routes>
     </div>
   );

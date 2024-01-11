@@ -23,6 +23,7 @@ function Login() {
       })
       .then((res) => {
         if (res.data.is_success) {
+          console.log(res.data);
           setCookies("userToken", res.data.result);
           navigate("/mypage");
         }

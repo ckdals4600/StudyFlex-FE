@@ -3,7 +3,7 @@ import axios from "axios";
 
 export default function Kakao() {
   const handleKakao = () => {
-    window.location.href = `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=a6e75ba812b0214d4f01fdaec0af6ac1&redirect_uri=${process.env.REACT_APP_BASE_URL}/app/member/kakao/callback`;
+    window.location.href = `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=a6e75ba812b0214d4f01fdaec0af6ac1&redirect_uri=http://localhost:8080/app/member/kakao/callback`;
   };
   return (
     <>
