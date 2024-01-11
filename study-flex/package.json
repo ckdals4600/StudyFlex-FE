@@ -1,5 +1,4 @@
 {
-  "proxy": "https://nid.naver.com",
   "name": "study-flex",
   "version": "0.1.0",
   "private": true,
@@ -24,7 +23,7 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-scripts start",
+    "start": "set port=8080 && react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
