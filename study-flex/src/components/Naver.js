@@ -1,7 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import naver from "../assets/icons/btnG_아이콘사각.png";
-
 import { HashLoader } from "react-spinners";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useCookies } from "react-cookie";
