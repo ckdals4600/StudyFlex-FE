@@ -1,5 +1,4 @@
 import kakao from "../assets/icons/kakaotalk_sharing_btn_small.png";
-import axios from "axios";
 
 export default function Kakao() {
   const handleKakao = () => {
