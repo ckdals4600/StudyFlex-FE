@@ -45,7 +45,9 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/register/certify" element={<Certify />} />
         <Route path="/announce" element={<Announce />} />
+
         <Route path="/app/naver/callback/*" element={<NaverLogin />} />
+
         <Route path="/:studyNum/announce" element={<Announce />} />
         <Route
           path="/:studyNum/writeAnnouncement"
