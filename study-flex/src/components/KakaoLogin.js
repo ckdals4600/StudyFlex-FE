@@ -2,6 +2,7 @@ import axios from "axios";
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useCookies } from "react-cookie";
+import { HashLoader } from "react-spinners";
 
 export default function KakaoLogin() {
   const location = useLocation();
@@ -25,5 +26,11 @@ export default function KakaoLogin() {
   useEffect(() => {
     getToken();
   }, []);
-  return <div>loading</div>;
+  return (
+    <div className="px-10 py-10 h-screen">
+      <div className="h-full flex justify-center items-center">
+        <HashLoader color="#b4e42a" size="100" />
+      </div>
+    </div>
+  );
 }

@@ -10,13 +10,13 @@ const MyPage = () => {
     console.log(cookies);
   }, []);
   return (
-    <div className="sm:px-10 md:px-56 mx-2 py-5 flex flex-col">
+    <div className="sm:px-10 md:px-46 mx-2 py-5 flex flex-col px-3">
       <div className="md:w-full flex justify-start gap-2 items-center">
         <img src={Person} className="md:mr-3" />
         <div>
           <div className="flex justify-center items-center gap-4">
-            <div className="text-3xl sm:text-lg font-bold">김이안</div>
-            <div className="text-xl sm:text-xs font-bold">
+            <div className="md:text-3xl sm:text-xl font-bold">김이안</div>
+            <div className="md:text-xl sm:text-xs text-xs font-bold">
               (한국외국어대학교 재학)
             </div>
           </div>
