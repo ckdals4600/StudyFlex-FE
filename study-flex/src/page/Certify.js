@@ -1,37 +1,59 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import Footer from "../components/Footer";
 import SearchInput from "../components/SearchInput";
-import { useCookies } from "react-cookie";
+import SelectUni from "../components/SelectUni";
+import axios from "axios";
+import Timer from "../components/Timer";
 
 const Certify = () => {
-  const [cookies, setCookie] = useCookies(["n"]);
-  useEffect(() => {
-    console.log(cookies);
-  }, []);
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
 
-  const onValid = (data) => console.log(data);
+  const [uni, setUni] = useState("");
+  const [isSearch, setIsSearch] = useState(false);
+  const [isTimerStart, setIsTimerStart] = useState(false);
+  const onValid = (data) => {
+    console.log(data);
+    axios
+      .post(`${process.env.REACT_APP_BASE_URL}/app/member/sendAuthCode`, {
+        email: `${data.uni}`,
+        uniName: `${data.emailAdr}`,
+      })
+      .then((res) => {
+        console.log(res.data);
+        if (res.data.is_success) {
+          alert("인증코드가 학교웹메일로 전송되었습니다.");
+          setIsTimerStart(true);
+        } else {
+          alert("인증코드 전송에 실패했습니다. 정보를 확인해주세요.");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
 
   return (
-    <div className="sm:px-20 md:px-56 mx-2 py-5">
+    <div className="sm:px-20 md:px-56 mx-2 py-5 border-2">
+      {isSearch ? (
+        <div className="flex justify-center items-center h-dvh w-dvw absolute bottom-0 right-0 bg-black bg-opacity-70 z-50">
+          <SelectUni setIsSearch={setIsSearch} setUni={setUni} uni={uni} />
+        </div>
+      ) : null}
       <SearchInput />
 
       <div className="mt-10 pb-10">
         <form onSubmit={handleSubmit(onValid)}>
-          <div className="text-2xl font-bold border-t-2 pt-5">학교선택</div>
-
+          <div className="text-2xl font-bold border-t-2 pt-5">아이디 입력</div>
           <input
-            placeholder="이메일 주소 입력"
-            {...register("university", { required: true })}
-            aria-invalid={errors.university ? "true" : "false"}
+            placeholder="아이디 입력"
+            {...register("userId", { required: true })}
+            aria-invalid={errors.userId ? "true" : "false"}
             className="border-2 border-solid mt-5 w-full h-12 focus:outline-mainColor"
           />
-          {errors.university?.type === "required" && (
+          {errors.userId?.type === "required" && (
             <p role="alert" className="text-red-500">
               필수 입력 항목입니다.
             </p>
@@ -42,32 +64,47 @@ const Certify = () => {
             <div className="w-3/4">
               <input
                 placeholder="소속대학교 선택"
-                {...register("school", { required: true })}
-                aria-invalid={errors.school ? "true" : "false"}
-                className="border-2 border-solid w-full h-12 focus:outline-mainColor"
+                {...register("uni", { required: true })}
+                aria-invalid={errors.uni ? "true" : "false"}
+                className="border-2 border-solid w-full h-12 focus:outline-mainColor select-none"
+                value={uni}
               />
-              {errors.school?.type === "required" && (
+              {errors.uni?.type === "required" && (
                 <p role="alert" className="text-red-500">
                   필수 입력 항목입니다.
                 </p>
               )}
             </div>
-            <div className="border-2 border-black border-solid w-1/4 h-12 bg-mainColor hover:cursor-pointer flex justify-center items-center">
+            <div
+              onClick={() => {
+                setIsSearch(true);
+              }}
+              className="border-2 border-black border-solid w-1/4 h-12 bg-mainColor hover:cursor-pointer flex justify-center items-center"
+            >
               <div>학교선택</div>
             </div>
           </div>
-          <input
-            placeholder="이메일 주소 입력"
-            {...register("emailAdr", { required: true })}
-            aria-invalid={errors.emailAdr ? "true" : "false"}
-            className="mt-5 w-full h-12 focus:outline-mainColor border-2 border-solid"
-          />
-          {errors.emailAdr?.type === "required" && (
-            <p role="alert" className="text-red-500">
-              필수 입력 항목입니다.
-            </p>
-          )}
-          <input type="submit" className="hidden" />
+          <div className="mt-5 flex">
+            <div className="w-3/4 ">
+              <input
+                type="email"
+                placeholder="이메일 주소 입력"
+                {...register("emailAdr", { required: true })}
+                aria-invalid={errors.emailAdr ? "true" : "false"}
+                className="w-full h-12 focus:outline-mainColor border-2 border-solid"
+              />
+              {errors.emailAdr?.type === "required" && (
+                <p role="alert" className="text-red-500">
+                  필수 입력 항목입니다.
+                </p>
+              )}
+            </div>
+            <input
+              type="submit"
+              value="인증코드 받기"
+              className="border-2 border-black border-solid w-1/4 h-12 bg-mainColor hover:cursor-pointer flex justify-center items-center"
+            />
+          </div>
         </form>
 
         <form>
@@ -85,10 +122,12 @@ const Certify = () => {
               className="border-2 w-1/4 h-12 border-black bg-mainColor hover:cursor-pointer"
             />
           </div>
-          <div className="w-full gap-2 flex justify-end">
-            <div>남은시간</div>
-            <div className="text-red-500">05:00</div>
-          </div>
+          {isTimerStart ? (
+            <div className="w-full gap-2 flex justify-end">
+              <div>남은시간</div>
+              <Timer />
+            </div>
+          ) : null}
         </form>
       </div>
       <Footer />

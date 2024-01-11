@@ -32,6 +32,8 @@ function Login() {
           console.log(result.email);
           setEmail(result.email);
           navigate("/mypage");
+        } else {
+          alert("로그인 정보를 확인해주세요.");
         }
       })
       .catch((e) => console.log(e));
