@@ -15,8 +15,11 @@ import Certify from "./page/Certify";
 import Announce from "./page/Announce";
 import Notfound from "./page/Notfound";
 import Naver from "./components/Naver";
+import { useRecoilValue } from "recoil";
+import { loginState } from "./components/atom";
 
 function App() {
+
   return (
     <div className="flex flex-col h-screen">
       <Header />
@@ -24,21 +27,35 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/*" element={<Notfound />} />
         <Route path="/serviceInfo" element={<ServiceInfo />} />
+
+
         <Route path="/makeStudy" element={<MakeStudy />} />
         <Route path="/signin" element={<Login />} />
-        <Route path="/study" element={<Study />} />
         <Route path="/mypage" element={<MyPage />} />
+        <Route path="/:studyNum/announce" element={<Announce />} />
+        <Route
+          path="/:studyNum/writeAnnouncement"
+          element={<WriteAnnouncement />}
+        />
+
+        <Route path="/study" element={<Study />} />
+
         <Route path="/report" element={<Report />} />
         <Route path="/ready" element={<Ready />} />
         <Route path="/inquiry" element={<Inquiry />} />
         <Route path="/register" element={<Register />} />
         <Route path="/register/certify" element={<Certify />} />
         <Route path="/announce" element={<Announce />} />
+
+
+        <Route path="/app/naver/callback/*" element={<Naver />} />
+
         <Route path="/:studyNum/announce" element={<Announce />} />
         <Route
           path="/:studyNum/writeAnnouncement"
           element={<WriteAnnouncement />}
         />
+
       </Routes>
     </div>
   );

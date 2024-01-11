@@ -16,6 +16,7 @@
     "react-router-dom": "^6.21.1",
     "react-scripts": "5.0.1",
     "react-spinners": "^0.13.8",
+    "recoil": "^0.7.7",
     "styled-components": "^6.1.6",
     "styled-jsx": "^5.1.2",
     "swiper": "^11.0.5",
