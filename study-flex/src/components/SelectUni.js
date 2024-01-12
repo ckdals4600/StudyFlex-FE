@@ -1,9 +1,9 @@
 export default function SelectUni({ setUni, setIsSearch, uni }) {
   return (
     <>
-      <div className="bg-slate-100 rounded-sm w-7/12 h-2/3 py-5 px-3">
-        <div className="text-3xl font-bold pb-5 border-b-2">
-          학교찾기: {uni}
+      <div className="bg-slate-100 rounded-sm sm:w-7/12 w-9/12 h-2/3 py-5 px-3">
+        <div className="sm:text-3xl text-xl font-bold pb-5 border-b-2">
+          나의학교: {uni}
         </div>
         <div className="overflow-y-scroll">
           <div
@@ -17,7 +17,7 @@ export default function SelectUni({ setUni, setIsSearch, uni }) {
         </div>
         <div className="flex justify-center items-center gap-5 mt-8">
           <div
-            className="border-2 border-black px-20 py-2 cursor-pointer"
+            className="border-2 border-black sm:px-20 sm:py-2 px-8 py-2 cursor-pointer"
             onClick={() => {
               setUni("");
               setIsSearch(false);
@@ -26,7 +26,7 @@ export default function SelectUni({ setUni, setIsSearch, uni }) {
             취소
           </div>
           <div
-            className="border-2 border-black px-20 py-2 cursor-pointer bg-mainColor"
+            className="border-2 border-black sm:px-20 sm:py-2 px-8 py-2 cursor-pointer bg-mainColor"
             onClick={() => setIsSearch(false)}
           >
             확인

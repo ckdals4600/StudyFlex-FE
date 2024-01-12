@@ -19,6 +19,9 @@ export default function KakaoLogin() {
         if (res.data.is_success) {
           setCookie("kakaoToken", res.data.result.token.split(" ")[1]);
           navigate("/mypage");
+        } else {
+          alert("로그인에 실패했습니다.");
+          navigate("/signin");
         }
       })
       .catch((e) => console.log(e));
@@ -29,7 +32,7 @@ export default function KakaoLogin() {
   return (
     <div className="px-10 py-10 h-screen">
       <div className="h-full flex justify-center items-center">
-        <HashLoader color="#b4e42a" size="100" />
+        <HashLoader color="#b4e42a" size="100px" />
       </div>
     </div>
   );

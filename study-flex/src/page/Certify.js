@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import Footer from "../components/Footer";
 import SearchInput from "../components/SearchInput";
 import SelectUni from "../components/SelectUni";
 import axios from "axios";
 import Timer from "../components/Timer";
+import { useCookies } from "react-cookie";
 
 const Certify = () => {
   const {
@@ -16,12 +17,19 @@ const Certify = () => {
   const [uni, setUni] = useState("");
   const [isSearch, setIsSearch] = useState(false);
   const [isTimerStart, setIsTimerStart] = useState(false);
+  const [authCode, setAuthCode] = useState("");
+  const [cookies] = useCookies();
+  const checkWebMail = (e) => {
+    e.preventDefault();
+    setAuthCode(e.target[0].value);
+    console.log(cookies);
+  };
   const onValid = (data) => {
     console.log(data);
     axios
       .post(`${process.env.REACT_APP_BASE_URL}/app/member/sendAuthCode`, {
-        email: `${data.uni}`,
-        uniName: `${data.emailAdr}`,
+        email: `${"한국외국어대학교"}`,
+        univName: `${"phenomenal312@hufs.ac.kr"}`,
       })
       .then((res) => {
         console.log(res.data);
@@ -36,7 +44,7 @@ const Certify = () => {
   };
 
   return (
-    <div className="sm:px-20 md:px-56 mx-2 py-5 border-2">
+    <div className="sm:px-20 md:px-56 mx-2 py-5 px-3">
       {isSearch ? (
         <div className="flex justify-center items-center h-dvh w-dvw absolute bottom-0 right-0 bg-black bg-opacity-70 z-50">
           <SelectUni setIsSearch={setIsSearch} setUni={setUni} uni={uni} />
@@ -60,8 +68,8 @@ const Certify = () => {
           )}
 
           <div className="mt-10 text-2xl font-bold">학교 선택</div>
-          <div className="mt-5 flex">
-            <div className="w-3/4">
+          <div className="mt-5 flex sm:flex-row flex-col">
+            <div className="w-full sm:w-3/4">
               <input
                 placeholder="소속대학교 선택"
                 {...register("uni", { required: true })}
@@ -79,13 +87,13 @@ const Certify = () => {
               onClick={() => {
                 setIsSearch(true);
               }}
-              className="border-2 border-black border-solid w-1/4 h-12 bg-mainColor hover:cursor-pointer flex justify-center items-center"
+              className="border-2 border-black border-solid sm:w-1/4 w-full h-12 bg-mainColor hover:cursor-pointer flex justify-center items-center"
             >
               <div>학교선택</div>
             </div>
           </div>
-          <div className="mt-5 flex">
-            <div className="w-3/4 ">
+          <div className="mt-5 flex sm:flex-row flex-col">
+            <div className="w-full md:w-3/4 ">
               <input
                 type="email"
                 placeholder="이메일 주소 입력"
@@ -102,12 +110,12 @@ const Certify = () => {
             <input
               type="submit"
               value="인증코드 받기"
-              className="border-2 border-black border-solid w-1/4 h-12 bg-mainColor hover:cursor-pointer flex justify-center items-center"
+              className="border-2 border-black border-solid sm:w-1/4 w-full h-12 bg-mainColor hover:cursor-pointer flex justify-center items-center"
             />
           </div>
         </form>
 
-        <form>
+        <form onSubmit={checkWebMail}>
           <div className="mt-10 text-2xl font-bold border-t-2 pt-5">
             인증코드 입력하기
           </div>
@@ -117,7 +125,7 @@ const Certify = () => {
               className="border-solid border-2 w-3/4 h-12 focus:outline-mainColor"
             />
             <input
-              type="button"
+              type="submit"
               value="인증하기"
               className="border-2 w-1/4 h-12 border-black bg-mainColor hover:cursor-pointer"
             />
