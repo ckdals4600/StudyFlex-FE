@@ -201,7 +201,7 @@ const MakeStudy = () => {
   }
 
   const goToPage = () => {
-    const pageToGo = `study/${studyId}`;
+    const pageToGo = `/study/${studyId}`;
     navigate(pageToGo);
   };
 
