@@ -17,7 +17,6 @@ axios.interceptors.request.use(
     function (config) {
         //const token = localStorage.getItem("token");
         const token = getCookie("userToken");
-        config.headers["Content-Type"] = "application/json";
         config.headers["Authorization"] = `Bearer ${token}`;
         //setIsLogin(true);
         return config;

@@ -26,6 +26,7 @@ function Login() {
         password: `${data.pw}`,
       })
       .then((res) => {
+        console.log(res)
         if (res.data.is_success) {
           const result = res.data.result;
           console.log(result);
