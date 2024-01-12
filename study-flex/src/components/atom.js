@@ -10,3 +10,9 @@ export const EmailState = atom({
   default: "",
   effects_UNSTABLE: [persistAtom],
 });
+
+export const studyIdState = atom({
+  key: "studyIdState",
+  default: null,
+  effects_UNSTABLE: [persistAtom],
+});
