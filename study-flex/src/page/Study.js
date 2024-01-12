@@ -1,12 +1,17 @@
 import { React, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import SearchInput from "../components/SearchInput";
 import Footer from "../components/Footer";
 import CustomCheckbox from "../components/StudyComponent/CustomCheckbox";
 import AlertModal from "../components/AlertModal";
+import axios from "axios";
+import { useRecoilValue } from "recoil";
+import { studyIdState } from "../components/atom";
 
 const Study = () => {
+  const studyId = useRecoilValue(studyIdState);
+  console.log(studyId);
   const { register, handleSubmit } = useForm();
   const onValid = (data) => {
     console.log(data);
@@ -31,6 +36,98 @@ const Study = () => {
     const pageToGo = "/study";
     navigate(pageToGo);
   };
+
+  axios
+    .get(`${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/process`)
+    .then(function (response) {
+      if (response.data.is_success) {
+        const result = response.data.result;
+
+        for (const data of result) {
+          const week = data.week;
+          const date = data.start_date;
+          const rate = data.participant_rate;
+          const completed = data.completed;
+          const table = document.querySelector(".bg-white");
+          const row = document.createElement("tr");
+          row.classList.add("border-y", "border-black");
+
+          const weekElement = document.createElement("td");
+          weekElement.classList.add(
+            "px-6",
+            "py-4",
+            "whitespace-no-wrap",
+            "border-r",
+            "border-black"
+          );
+          weekElement.textContent = `${week}주차`;
+
+          const dateElement = document.createElement("td");
+          dateElement.classList.add(
+            "px-6",
+            "py-4",
+            "whitespace-no-wrap",
+            "border-r",
+            "border-black"
+          );
+          dateElement.textContent = date;
+
+          const rateElement = document.createElement("td");
+          rateElement.classList.add(
+            "px-6",
+            "py-4",
+            "whitespace-no-wrap",
+            "border-r",
+            "border-black"
+          );
+          const rateDiv = document.createElement("div");
+          rateDiv.classList.add(
+            "w-full",
+            "h-4",
+            "border",
+            "border-black",
+            "rounded-3xl"
+          );
+          const rateInnerDiv = document.createElement("div");
+          rateInnerDiv.classList.add(
+            "h-3.5",
+            "bg-gradient-to-r",
+            "from-white",
+            "to-mainColor",
+            "leading-none",
+            "py-1",
+            "text-center",
+            "text-white",
+            "rounded-3xl"
+          );
+          rateInnerDiv.style.width = rate + "%";
+          rateDiv.appendChild(rateInnerDiv);
+          rateElement.appendChild(rateDiv);
+
+          const completedElement = document.createElement("td");
+          completedElement.classList.add(
+            "px-6",
+            "py-4",
+            "whitespace-no-wrap",
+            "text-right",
+            "text-sm",
+            "leading-5",
+            "font-medium"
+          );
+          <CustomCheckbox />;
+
+          row.appendChild(weekElement);
+          row.appendChild(dateElement);
+          row.appendChild(rateElement);
+          row.appendChild(completedElement);
+
+          table.appendChild(row);
+        }
+      }
+    })
+    .catch(function (error) {
+      console.log(error);
+    });
 
   return (
     <div className="sm:px-20 md:px-56 mx-2 py-5">

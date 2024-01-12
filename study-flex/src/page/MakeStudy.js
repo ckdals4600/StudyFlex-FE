@@ -5,8 +5,10 @@ import SearchInput from "../components/SearchInput";
 import { useNavigate } from "react-router-dom";
 import AlertModal from "../components/AlertModal";
 import { getCookie } from "../components/Cookie";
-import { useRecoilValue } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { EmailState } from "../components/atom";
+import { useRecoilState } from "recoil";
+import { studyIdState } from "../components/atom";
 
 const MakeStudy = () => {
   //const token = getCookie("userToken");
@@ -135,7 +137,7 @@ const MakeStudy = () => {
     }
   };
 
-  const userEmail = useRecoilValue(EmailState);
+  const setStudyId = useSetRecoilState(studyIdState);
 
   const submitStudy = async () => {
     if (!selectedCategory) {
@@ -151,7 +153,6 @@ const MakeStudy = () => {
 
     const formData = new FormData();
     formData.append("thumbnail_url", mainImg);
-    formData.append("memberid", userEmail);
     formData.append("study_name", studyName);
     formData.append("max_members", participantCount);
     formData.append(
@@ -165,11 +166,10 @@ const MakeStudy = () => {
 
     try {
       const response = await axios.post(
-        "http://43.202.229.53:8080/app/studies",
+        `${process.env.REACT_APP_BASE_URL}/app/studies`,
         formData,
         {
           headers: {
-            accept: "application/json",
             Authorization: `Bearer ${getCookie("userToken")}`,
           },
         }
@@ -177,6 +177,8 @@ const MakeStudy = () => {
 
       if (response.status === 200) {
         console.log("성공");
+        const studyId = response.data.result;
+        setStudyId(studyId);
       } else {
         console.log("실패");
       }
