@@ -27,13 +27,12 @@ function Login() {
       })
       .then((res) => {
         if (res.data.is_success) {
-
           const result = res.data.result;
           console.log(result);
           setCookies("userToken", result.token.split(" ")[1]);
           console.log(result.email);
           setEmail(result.email);
-          setCookies("loginState", true)
+          setCookies("loginState", true);
 
           navigate("/");
         } else {

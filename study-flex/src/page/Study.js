@@ -1,16 +1,14 @@
 import { React, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, useParams } from "react-router-dom";
 import SearchInput from "../components/SearchInput";
 import Footer from "../components/Footer";
 import CustomCheckbox from "../components/StudyComponent/CustomCheckbox";
 import AlertModal from "../components/AlertModal";
 import axios from "axios";
-import { useRecoilValue } from "recoil";
-import { studyIdState } from "../components/atom";
 
 const Study = () => {
-  const studyId = useRecoilValue(studyIdState);
+  const studyId = useParams();
   console.log(studyId);
   const { register, handleSubmit } = useForm();
   const onValid = (data) => {
