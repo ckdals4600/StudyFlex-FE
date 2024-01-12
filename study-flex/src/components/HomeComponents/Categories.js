@@ -1,6 +1,9 @@
 import React from 'react';
 import { CiSquarePlus } from "react-icons/ci";
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useRecoilValue } from 'recoil';
+import { loginState } from "../atom"
+import { getCookie } from '../Cookie';
 
 const icons = [
     { id: 1, name: "독서" },
@@ -17,6 +20,17 @@ const icons = [
     { id: 12, name: "시험기간" },
 ]
 const Categories = () => {
+    const navigate = useNavigate()
+    const login = getCookie("loginState")
+
+    const onClickMakeStudy = () => {
+        if (login) {
+            navigate("/makeStudy")
+        } else {
+            alert("로그인이 필요합니다!")
+            navigate("/signin")
+        }
+    }
     return (
         <div>
             <div className='flex justify-between items-center'>
@@ -46,8 +60,8 @@ const Categories = () => {
             <div className='flex justify-around pt-6 font-bold'>
                 <div className='flex items-center'>
                     <CiSquarePlus size={30} />카테고리 선택하기</div>
-                <Link to="/makeStudy" className='flex items-center'>
-                    <CiSquarePlus size={30} />스터디 만들기</Link>
+                <div onClick={onClickMakeStudy} className='flex items-center'>
+                    <CiSquarePlus size={30} />스터디 만들기</div>
             </div>
         </div>
 

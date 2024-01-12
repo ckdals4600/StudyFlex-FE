@@ -6,6 +6,7 @@ const SearchInput = () => {
     const { register, handleSubmit, reset, } = useForm()
 
     const onValid = (data) => {
+        alert("준비중인 기능입니다!")
         console.log(data)
     }
     return (
