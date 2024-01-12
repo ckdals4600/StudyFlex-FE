@@ -4,10 +4,6 @@ import { recoilPersist } from "recoil-persist";
 
 const { persistAtom } = recoilPersist();
 
-export const loginState = atom({
-  key: "loginState",
-  default: false,
-});
 
 export const EmailState = atom({
   key: "emailState",

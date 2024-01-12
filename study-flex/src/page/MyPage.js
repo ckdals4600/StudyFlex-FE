@@ -2,10 +2,13 @@ import React, { useEffect } from "react";
 import Person from "../assets/icons/personIcon.svg";
 import { useCookies } from "react-cookie";
 import { useNavigate } from "react-router-dom";
+import { useRecoilValue } from "recoil";
+import { EmailState } from "../components/atom";
 
 const MyPage = () => {
   const [cookies] = useCookies();
   const navigate = useNavigate();
+  const email = useRecoilValue(EmailState);
   useEffect(() => {
     console.log(cookies);
   }, []);
@@ -21,7 +24,7 @@ const MyPage = () => {
             </div>
           </div>
           <div className="pl-1 text-xs font-bold text-gray-400">
-            abc@gmail.com
+            {email}
           </div>
         </div>
         <div className="text-xs border-2 border-black border-solid rounded-md p-1 bg-subColor shadow-md">

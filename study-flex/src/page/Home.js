@@ -8,12 +8,44 @@ import Footer from '../components/Footer';
 import SearchInput from '../components/SearchInput';
 import { useRecoilValue } from 'recoil';
 import { loginState } from '../components/atom';
-import { getCookie } from '../components/Cookie';
+import { getCookie, setCookie } from '../components/Cookie';
+import axios from 'axios';
 // Import Swiper React components
 
 
+axios.interceptors.request.use(
+    function (config) {
+        //const token = localStorage.getItem("token");
+        const token = getCookie("userToken");
+        config.headers["Content-Type"] = "application/json";
+        config.headers["Authorization"] = `Bearer ${token}`;
+        //setIsLogin(true);
+        return config;
+    },
+    function (error) {
+        console.log(error)
+        return Promise.reject(error);
+    }
+);
+
+axios.interceptors.response.use(
+    function (config) {
+        return config
+    },
+    function (err) {
+        if (err.response?.status === 401) {
+            console.log(err)
+            setCookie("loginState", false)
+        }
+
+
+        return Promise.reject(err)
+    }
+
+)
+
 const Home = () => {
-    const { register, handleSubmit, reset, } = useForm()
+    const { register, handleSubmit, reset } = useForm()
     const token = getCookie("userToken")
     console.log(token)
 

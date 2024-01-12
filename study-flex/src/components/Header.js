@@ -3,6 +3,7 @@ import { LuUser2 } from "react-icons/lu";
 import logo from "../assets/icons/study_flex_logo.svg";
 import { Link, useNavigate } from "react-router-dom";
 import AlertModal from "./AlertModal";
+import { getCookie } from "./Cookie";
 
 export function cls(...classnames) {
   return classnames.join(" ");
@@ -21,6 +22,7 @@ const Header = () => {
   const [menuClick, setMenuClick] = useState(false);
   const navigate = useNavigate()
   const [modal, setModal] = useState(false)
+  const login = getCookie("loginState")
 
   const onClickBtn = (link) => {
     if (link === "준비중") {
@@ -66,7 +68,7 @@ const Header = () => {
           ))}
         </div>
       </div>
-      <Link to="/mypage">
+      <Link to={login ? "/mypage" : "/signin"}>
         <LuUser2 size={20} />
       </Link>
       {menuClick ? (

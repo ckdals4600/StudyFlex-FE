@@ -16,6 +16,7 @@ const customStyles = {
     flexDirection: "column",
     justifyContent: "center",
     alignItems: "center",
+    background: "white"
   },
 };
 
@@ -32,7 +33,7 @@ function AlertModal({ isOpen, closeModal, goToPage, message }) {
       style={customStyles}
       contentLabel="Example Modal"
     >
-      <h2 className="text-3xl my-10 px-32">{message}</h2>
+      <h2 className="text-3xl my-10 px-32 ">{message}</h2>
       <div className="h-0.5 bg-black w-full"></div>
       <button
         onClick={handleModalClose}
