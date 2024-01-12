@@ -13,20 +13,22 @@ export default function NaverLogin() {
   const getToken = () => {
     axios
       .get(
-        `${process.env.REACT_APP_BASE_URL}/app/member/naver/callback?code=${code}&state=null`
+        `${process.env.REACT_APP_BASE_URL}/app/naver/callback?code=${code}&state=null`
       )
       .then((res) => {
-        if (res.data.is_success) {
+        if (res.data) {
+          console.log(res);
           setCookie("naverToken", res.data.result.token.split(" ")[1]);
           navigate("/mypage");
         } else {
+          console.log(res);
           alert("로그인에 실패했습니다.");
+          navigate("/signin");
         }
       })
       .catch((e) => console.log(e));
   };
   useEffect(() => {
-    console.log(code);
     getToken();
   }, []);
   return (
