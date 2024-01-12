@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import CustomCheckbox from "../components/StudyComponent/CustomCheckbox";
 import AlertModal from "../components/AlertModal";
 import axios from "axios";
+import { getCookie } from "../components/Cookie";
 
 const Study = () => {
   const studyId = useParams();
@@ -136,6 +137,43 @@ const Study = () => {
       }
     });
 
+  const postNotice = (title, content) => {
+    const formData = new FormData();
+    formData.append("title", title);
+    formData.append("content", content);
+    for (let pair of formData.entries()) {
+      console.log(pair[0] + ", " + pair[1]);
+    }
+    axios
+      .post(
+        `${process.env.REACT_APP_BASE_URL}/app/studies/1/postNotice`,
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${getCookie("userToken")}`,
+            "Content-Type": "application/json",
+          },
+        }
+      )
+      .then(function (response) {
+        console.log(response);
+      })
+      .catch(function (error) {
+        console.log(error);
+      });
+  };
+
+  const handleClick = () => {
+    const title = window.prompt("공지 제목을 입력하세요");
+    const content = window.prompt("공지 내용을 입력하세요");
+
+    if (title && content) {
+      postNotice(title, content);
+    } else {
+      alert("공지 제목과 내용을 모두 입력해주세요.");
+    }
+  };
+
   return (
     <div className="sm:px-20 md:px-56 mx-2 py-5">
       <SearchInput />
@@ -212,7 +250,10 @@ const Study = () => {
         </div>
       </div>
       <div className="flex font-bold mb-20">
-        <button onClick={openModal} className="w-1/2 grid justify-items-center">
+        <button
+          onClick={handleClick}
+          className="w-1/2 grid justify-items-center"
+        >
           <img src="Vector.png" width="32px" height="32px"></img>
           <div>공지하기</div>
         </button>
