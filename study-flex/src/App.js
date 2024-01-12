@@ -37,7 +37,7 @@ function App() {
           element={<WriteAnnouncement />}
         />
 
-        <Route path="/study" element={<Study />} />
+        <Route path="/study:studyId" element={<Study />} />
 
         <Route path="/report" element={<Report />} />
         <Route path="/ready" element={<Ready />} />

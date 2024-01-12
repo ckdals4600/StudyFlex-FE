@@ -21,6 +21,8 @@ const MakeStudy = () => {
     console.log(data);
   };
 
+  const [studyId, setStudyId] = useState(null);
+
   const [mainImg, setMainImg] = useState(null);
   const [tempImgURL, setTempImgURL] = useState("");
   const [tempImgFile, setTempImgFile] = useState(null);
@@ -137,8 +139,6 @@ const MakeStudy = () => {
     }
   };
 
-  const setStudyId = useSetRecoilState(studyIdState);
-
   const submitStudy = async () => {
     if (!selectedCategory) {
       alert("카테고리를 선택해주세요.");
@@ -177,8 +177,7 @@ const MakeStudy = () => {
 
       if (response.status === 200) {
         console.log("성공");
-        const studyId = response.data.result;
-        setStudyId(studyId);
+        setStudyId(response.data.result);
       } else {
         console.log("실패");
       }
@@ -202,7 +201,7 @@ const MakeStudy = () => {
   }
 
   const goToPage = () => {
-    const pageToGo = "/study";
+    const pageToGo = `study/${studyId}`;
     navigate(pageToGo);
   };
 
