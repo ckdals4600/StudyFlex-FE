@@ -1,4 +1,4 @@
-import { React, useState } from "react";
+import { React, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate, useLocation, useParams } from "react-router-dom";
 import SearchInput from "../components/SearchInput";
@@ -35,96 +35,105 @@ const Study = () => {
     navigate(pageToGo);
   };
 
+  useEffect(() => {
+    axios
+      .get(`${process.env.REACT_APP_BASE_URL}/app/studies/1/progress`)
+      .then(function (response) {
+        if (response.data.is_success) {
+          const result = response.data.result;
+
+          // averageRate를 반올림하여 최종 진행율을 얻습니다.
+          const table = document.querySelector(".bg-white");
+          console.log(result);
+          for (const data of result) {
+            const row = document.createElement("tr");
+            row.classList.add("border-y", "border-black");
+
+            const weekElement = document.createElement("td");
+            weekElement.textContent = `${data.week}주차`;
+            weekElement.classList.add(
+              "px-6",
+              "py-4",
+              "whitespace-no-wrap",
+              "border-r",
+              "border-black"
+            );
+
+            const dateElement = document.createElement("td");
+            dateElement.textContent = data.start_date;
+            dateElement.classList.add(
+              "px-6",
+              "py-4",
+              "whitespace-no-wrap",
+              "border-r",
+              "border-black"
+            );
+
+            const rateElement = document.createElement("td");
+            const rateDiv = document.createElement("div");
+            rateDiv.style.width = "100%"; // 프로그레스 바 전체 너비 설정
+            rateDiv.style.backgroundColor = "#f3f3f3"; // 프로그레스 바 배경색 설정
+            rateDiv.style.borderRadius = "5px"; // 프로그레스 바 모서리 둥글게 설정
+
+            const rateInnerDiv = document.createElement("div");
+            rateInnerDiv.style.width = data.participant_rate + "%";
+            rateInnerDiv.style.height = "20px"; // 프로그레스 바 높이 설정
+            rateInnerDiv.style.backgroundColor = "#4caf50"; // 프로그레스 바 채우는 색 설정
+            rateInnerDiv.style.borderRadius = "5px"; // 프로그레스 바 모서리 둥글게 설정
+
+            rateDiv.appendChild(rateInnerDiv);
+            rateElement.appendChild(rateDiv);
+            rateElement.classList.add(
+              "px-6",
+              "py-4",
+              "whitespace-no-wrap",
+              "border-r",
+              "border-black"
+            );
+
+            const completedElement = document.createElement("td");
+            completedElement.textContent = data.completed ? "완료" : "미완료";
+            completedElement.classList.add(
+              "px-6",
+              "py-4",
+              "whitespace-no-wrap",
+              "text-right",
+              "text-sm",
+              "leading-5",
+              "font-medium"
+            );
+
+            row.appendChild(weekElement);
+            row.appendChild(dateElement);
+            row.appendChild(rateElement);
+            row.appendChild(completedElement);
+
+            table.appendChild(row);
+          }
+        }
+      })
+      .catch(function (error) {
+        console.log(error);
+      });
+  }, []);
+
+  const [currentMember, setCurrentMember] = useState(null);
+  const [maxMember, setMaxMember] = useState(null);
+  const [studyStatus, setStudyStatus] = useState("");
+  const [totalRate, setTotalRate] = useState(null);
+
   axios
-    .get(`${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/process`)
+    .get(`${process.env.REACT_APP_BASE_URL}/app/studies/1/details`)
     .then(function (response) {
       if (response.data.is_success) {
         const result = response.data.result;
-
-        for (const data of result) {
-          const week = data.week;
-          const date = data.start_date;
-          const rate = data.participant_rate;
-          const completed = data.completed;
-          const table = document.querySelector(".bg-white");
-          const row = document.createElement("tr");
-          row.classList.add("border-y", "border-black");
-
-          const weekElement = document.createElement("td");
-          weekElement.classList.add(
-            "px-6",
-            "py-4",
-            "whitespace-no-wrap",
-            "border-r",
-            "border-black"
-          );
-          weekElement.textContent = `${week}주차`;
-
-          const dateElement = document.createElement("td");
-          dateElement.classList.add(
-            "px-6",
-            "py-4",
-            "whitespace-no-wrap",
-            "border-r",
-            "border-black"
-          );
-          dateElement.textContent = date;
-
-          const rateElement = document.createElement("td");
-          rateElement.classList.add(
-            "px-6",
-            "py-4",
-            "whitespace-no-wrap",
-            "border-r",
-            "border-black"
-          );
-          const rateDiv = document.createElement("div");
-          rateDiv.classList.add(
-            "w-full",
-            "h-4",
-            "border",
-            "border-black",
-            "rounded-3xl"
-          );
-          const rateInnerDiv = document.createElement("div");
-          rateInnerDiv.classList.add(
-            "h-3.5",
-            "bg-gradient-to-r",
-            "from-white",
-            "to-mainColor",
-            "leading-none",
-            "py-1",
-            "text-center",
-            "text-white",
-            "rounded-3xl"
-          );
-          rateInnerDiv.style.width = rate + "%";
-          rateDiv.appendChild(rateInnerDiv);
-          rateElement.appendChild(rateDiv);
-
-          const completedElement = document.createElement("td");
-          completedElement.classList.add(
-            "px-6",
-            "py-4",
-            "whitespace-no-wrap",
-            "text-right",
-            "text-sm",
-            "leading-5",
-            "font-medium"
-          );
-          <CustomCheckbox />;
-
-          row.appendChild(weekElement);
-          row.appendChild(dateElement);
-          row.appendChild(rateElement);
-          row.appendChild(completedElement);
-
-          table.appendChild(row);
-        }
+        console.log(result);
+        setCurrentMember(result.current_members);
+        console.log(currentMember);
+        setMaxMember(result.max_members);
+        setStudyStatus(result.study_status);
+        setTotalRate(result.total_progress_rate);
       }
-    })
-    .catch(function (error) {
-      console.log(error);
     });
 
   return (
@@ -156,70 +165,7 @@ const Study = () => {
                   </tr>
                 </thead>
                 <tbody class="bg-white divide-y text-center">
-                  <tr class="border-y border-black">
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      1주차
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      23.12.04
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      <div class="w-full h-4 border border-black  rounded-3xl">
-                        <div class="h-3.5 bg-gradient-to-r from-white to-mainColor leading-none py-1 text-center text-white rounded-3xl w-4/4"></div>
-                      </div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap text-right text-sm leading-5 font-medium">
-                      <CustomCheckbox />
-                    </td>
-                  </tr>
-                  <tr class="border-y border-black">
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      2주차
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      24.1.3
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      <div class="w-full h-4 border border-black  rounded-3xl">
-                        <div class="h-3.5 bg-gradient-to-r from-white to-mainColor leading-none py-1 text-center text-white rounded-3xl w-3/4"></div>
-                      </div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap text-right text-sm leading-5 font-medium">
-                      <CustomCheckbox />
-                    </td>
-                  </tr>
-                  <tr class="border-y border-black">
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      3주차
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      24.1.10
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      <div class="w-full h-4 border border-black  rounded-3xl">
-                        <div class="h-3.5 bg-gradient-to-r from-white to-mainColor leading-none py-1 text-center text-white rounded-3xl w-3/4"></div>
-                      </div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap text-right text-sm leading-5 font-medium ">
-                      <CustomCheckbox />
-                    </td>
-                  </tr>
-                  <tr class="border-y border-black">
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      4주차
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      24.1.7
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      <div class="w-full h-4 border border-black  rounded-3xl">
-                        <div class="h-3.5 bg-gradient-to-r from-white to-mainColor leading-none py-1 text-center text-white rounded-3xl w-0"></div>
-                      </div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap text-right text-sm leading-5 font-medium">
-                      <CustomCheckbox />
-                    </td>
-                  </tr>
+                  <tr class="border-y border-black"></tr>
                 </tbody>
               </table>
             </div>
@@ -227,18 +173,26 @@ const Study = () => {
         </div>
       </div>
       <div className="flex my-10 font-bold text-center">
-        <div className="w-1/3 text-3xl text">🔥40%</div>
+        <div className="w-1/3 text-3xl text">
+          🔥{(totalRate || 0).toFixed(2)}%
+        </div>
         <div className="w-1/3">
-          <div className="text-xl">모집중</div>
-          <div>
-            <button className="border border-black rounded-lg py-1 px-3 mt-5 bg-mainColor shadow-xl">
-              참여하기
-            </button>
+          <div className="text-xl">
+            {studyStatus === "RECRUITING" ? "모집중" : "모집완료"}
           </div>
+          {studyStatus === "RECRUITING" && (
+            <div>
+              <button className="border border-black rounded-lg py-1 px-3 mt-5 bg-mainColor shadow-xl">
+                참여하기
+              </button>
+            </div>
+          )}
         </div>
         <div className="w-1/3">
           <div className="text-3xl">👥</div>
-          <div>(4/5)명</div>
+          <div>
+            {currentMember}/{maxMember}
+          </div>
         </div>
       </div>
       <hr />
