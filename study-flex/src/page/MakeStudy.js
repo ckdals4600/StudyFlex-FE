@@ -177,7 +177,7 @@ const MakeStudy = () => {
 
       if (response.status === 200) {
         console.log("성공");
-        setStudyId(response.data.result);
+        setStudyId(response.data.result.studyId);
       } else {
         console.log("실패");
       }

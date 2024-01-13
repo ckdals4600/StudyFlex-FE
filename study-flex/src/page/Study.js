@@ -9,7 +9,7 @@ import axios from "axios";
 import { getCookie } from "../components/Cookie";
 
 const Study = () => {
-  const studyId = useParams();
+  const studyId = useParams().studyId;
   console.log(studyId);
   const { register, handleSubmit } = useForm();
   const onValid = (data) => {
@@ -32,14 +32,15 @@ const Study = () => {
   }
 
   const goToPage = () => {
-    const pageToGo = "/study";
+    const pageToGo = `/study/${studyId}`;
     navigate(pageToGo);
   };
 
   useEffect(() => {
     axios
-      .get(`${process.env.REACT_APP_BASE_URL}/app/studies/1/progress`)
+      .get(`${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/progress`)
       .then(function (response) {
+        console.log(response);
         if (response.data.is_success) {
           const result = response.data.result;
 
@@ -93,7 +94,6 @@ const Study = () => {
             );
 
             const completedElement = document.createElement("td");
-            completedElement.textContent = data.completed ? "완료" : "미완료";
             completedElement.classList.add(
               "px-6",
               "py-4",
@@ -103,6 +103,26 @@ const Study = () => {
               "leading-5",
               "font-medium"
             );
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = data.completed;
+
+            checkbox.addEventListener("change", async (e) => {
+              if (e.target.checked) {
+                try {
+                  const response = await axios.get(
+                    `${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/completed?week=${data.week}`
+                  );
+                  console.log(response);
+                  // 여기서 응답에 따른 추가 처리를 수행합니다.
+                } catch (error) {
+                  console.log(error);
+                }
+              }
+            });
+
+            completedElement.appendChild(checkbox);
 
             row.appendChild(weekElement);
             row.appendChild(dateElement);
@@ -124,7 +144,7 @@ const Study = () => {
   const [totalRate, setTotalRate] = useState(null);
 
   axios
-    .get(`${process.env.REACT_APP_BASE_URL}/app/studies/1/details`)
+    .get(`${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/details`)
     .then(function (response) {
       if (response.data.is_success) {
         const result = response.data.result;
@@ -135,6 +155,9 @@ const Study = () => {
         setStudyStatus(result.study_status);
         setTotalRate(result.total_progress_rate);
       }
+    })
+    .catch(function (error) {
+      console.log(error);
     });
 
   const postNotice = (title, content) => {
@@ -146,7 +169,7 @@ const Study = () => {
     }
     axios
       .post(
-        `${process.env.REACT_APP_BASE_URL}/app/studies/1/postNotice`,
+        `${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/postNotice`,
         formData,
         {
           headers: {
@@ -163,7 +186,36 @@ const Study = () => {
       });
   };
 
-  const handleClick = () => {
+  const checkAuthority = async () => {
+    let isLeader = false;
+
+    await axios
+      .get(
+        `${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/checkAuthority`
+      )
+      .then(function (response) {
+        console.log(response);
+        if (response.data.is_success) {
+          console.log("성공");
+          if (response.data.result.authority === "leader") {
+            isLeader = true;
+          }
+        }
+      })
+      .catch(function (error) {
+        console.log(error);
+      });
+
+    return isLeader;
+  };
+
+  const handleClick = async () => {
+    const isLeader = await checkAuthority();
+    console.log(isLeader);
+    if (!isLeader) {
+      alert("팀장 전용 기능입니다.");
+      return;
+    }
     const title = window.prompt("공지 제목을 입력하세요");
     const content = window.prompt("공지 내용을 입력하세요");
 
