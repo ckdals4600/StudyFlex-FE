@@ -4,7 +4,6 @@ import { recoilPersist } from "recoil-persist";
 
 const { persistAtom } = recoilPersist();
 
-
 export const EmailState = atom({
   key: "emailState",
   default: "",
@@ -14,5 +13,11 @@ export const EmailState = atom({
 export const studyIdState = atom({
   key: "studyIdState",
   default: null,
+  effects_UNSTABLE: [persistAtom],
+});
+
+export const getBasicInfo = atom({
+  key: "basicInfo",
+  default: {},
   effects_UNSTABLE: [persistAtom],
 });

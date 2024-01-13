@@ -2,15 +2,29 @@ import React, { useEffect, useState } from "react";
 import Person from "../assets/icons/personIcon.svg";
 import { useCookies } from "react-cookie";
 import { useNavigate } from "react-router-dom";
-import { useRecoilValue } from "recoil";
-import { EmailState } from "../components/atom";
+import { useRecoilState, useRecoilValue } from "recoil";
+import { EmailState, getBasicInfo } from "../components/atom";
 import DeleteMember from "../components/DeleteMember";
+import axios from "axios";
 
 const MyPage = () => {
   const [cookies] = useCookies();
   const navigate = useNavigate();
-  const email = useRecoilValue(EmailState);
+  const [basicInfo, setBasicInfo] = useRecoilState(getBasicInfo);
   const [isDClicked, setIsDClicked] = useState(false);
+
+  useEffect(() => {
+    axios
+      .get(`${process.env.REACT_APP_BASE_URL}/app/myPage`, {
+        headers: { Authorization: `Bearer ${cookies.userToken}` },
+      })
+      .then((res) => {
+        if (res.data.is_success) {
+          setBasicInfo(res.data.result);
+        }
+      })
+      .catch((e) => console.log(e));
+  }, []);
 
   return (
     <>
@@ -24,16 +38,38 @@ const MyPage = () => {
           <img src={Person} className="md:mr-3" />
           <div>
             <div className="flex justify-center items-center gap-4">
-              <div className="md:text-3xl sm:text-xl font-bold">김이안</div>
+              <div className="md:text-3xl sm:text-xl font-bold">
+                {basicInfo.name === "null"
+                  ? basicInfo.email.split("@")[0]
+                  : basicInfo.name}
+                님
+              </div>
               <div className="md:text-xl sm:text-xs text-xs font-bold">
-                (한국외국어대학교 재학)
+                (
+                {basicInfo.schoolCertification
+                  ? `${basicInfo.schoolName}`
+                  : `학교인증이필요합니다`}
+                )
               </div>
             </div>
-            <div className="pl-1 text-xs font-bold text-gray-400">{email}</div>
+            <div className="pl-1 text-xs font-bold text-gray-400">
+              {basicInfo.email}
+            </div>
           </div>
-          <div className="text-xs border-2 border-black border-solid rounded-md p-1 bg-subColor shadow-md">
-            인증완료
-          </div>
+          {basicInfo.schoolCertification ? (
+            <div className="text-xs border-2 border-black border-solid rounded-md p-1 bg-subColor shadow-md">
+              인증완료
+            </div>
+          ) : (
+            <div
+              onClick={() => {
+                navigate("/register");
+              }}
+              className="text-xs border-2 border-black border-solid rounded-md p-1 bg-red-400 shadow-md hover:cursor-pointer"
+            >
+              인증하기
+            </div>
+          )}
         </div>
         <div className="mt-10 md:grid md:grid-flow-col md:grid-cols-2 md:gap-5">
           <div className="mb-10 ">
