@@ -18,6 +18,8 @@ import { useRecoilValue } from "recoil";
 import { loginState } from "./components/atom";
 import KakaoLogin from "./components/KakaoLogin";
 import NaverLogin from "./components/NaverLogin";
+import ChangeInfo from "./page/ChangeInfo";
+import ServiceTerms from "./page/ServiceTerms";
 
 function App() {
   return (
@@ -54,6 +56,8 @@ function App() {
           element={<WriteAnnouncement />}
         />
         <Route path="/app/member/kakao/callback/*" element={<KakaoLogin />} />
+        <Route path="/changeinfo" element={<ChangeInfo />} />
+        <Route path="/serviceterms" element={<ServiceTerms />} />
       </Routes>
     </div>
   );
