@@ -3,12 +3,15 @@ import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useCookies } from "react-cookie";
 import { HashLoader } from "react-spinners";
+import { useRecoilState } from "recoil";
+import { EmailState } from "./atom";
 
 export default function KakaoLogin() {
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
   const code = searchParams.get("code");
-  const [cookies, setCookie] = useCookies(["kakaoToken"]);
+  const [cookies, setCookie] = useCookies();
+  const [email, setEmail] = useRecoilState(EmailState);
   const navigate = useNavigate();
   const getToken = () => {
     axios
@@ -17,8 +20,14 @@ export default function KakaoLogin() {
       )
       .then((res) => {
         if (res.data.is_success) {
-          setCookie("kakaoToken", res.data.result.token.split(" ")[1]);
-          navigate("/mypage");
+          setCookie("userToken", res.data.result.token.split(" ")[1]);
+          setEmail(res.data.result.email);
+          if (res.data.result.newUser) {
+            navigate("/register");
+          } else {
+            navigate("/mypage");
+          }
+          setCookie("loginState", true);
         } else {
           alert("로그인에 실패했습니다.");
           navigate("/signin");
