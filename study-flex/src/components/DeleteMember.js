@@ -42,7 +42,7 @@ export default function DeleteMember({ setIsDClicked }) {
 
   return (
     <>
-      <div className="bg-slate-100 rounded-sm sm:w-7/12 w-9/12 h-2/3 py-5 px-3">
+      <div className="bg-slate-100 rounded-xl sm:w-7/12 w-9/12 h-2/3 py-5 px-3">
         <div className="sm:text-3xl text-xl font-bold pb-5 border-b-2">
           회원탈퇴
         </div>
