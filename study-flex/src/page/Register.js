@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { IoSearch } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 import Terms from "../assets/terms/term";
+import SearchInput from "../components/SearchInput";
 
 const Register = () => {
   const [isChecked, setIsChecked] = useState(false);
@@ -16,23 +17,10 @@ const Register = () => {
   };
   const onAgree = (e) => {
     e.target.checked ? setIsChecked(true) : setIsChecked(false);
-    console.log(isChecked);
   };
   return (
     <div className="sm:px-20 md:px-56 mx-2 py-5">
-      <form
-        onSubmit={handleSubmit(onValid)}
-        className="relative flex items-center"
-      >
-        <button className="absolute left-4">
-          <IoSearch />
-        </button>
-        <input
-          placeholder="어떤 스터디를 찾으시나요?"
-          {...register("search")}
-          className="border border-grayColor1 p-2 w-full rounded-full pl-10 focus:outline-mainColor"
-        />
-      </form>
+      <SearchInput />
       <div className="mt-5">
         <div className="sm:text-2xl font-bold border-t-2 py-3">
           대학교 웹메일 인증하기

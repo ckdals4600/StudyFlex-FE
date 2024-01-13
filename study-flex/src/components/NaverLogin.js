@@ -16,10 +16,10 @@ export default function NaverLogin() {
         `${process.env.REACT_APP_BASE_URL}/app/naver/callback?code=${code}&state=null`
       )
       .then((res) => {
-        if (res.data) {
+        if (res.data.is_success) {
           console.log(res);
           setCookie("naverToken", res.data.result.token.split(" ")[1]);
-          navigate("/mypage");
+          navigate("/register");
         } else {
           console.log(res);
           alert("로그인에 실패했습니다.");

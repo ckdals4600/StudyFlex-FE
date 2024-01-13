@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import Footer from "../components/Footer";
 import SearchInput from "../components/SearchInput";
@@ -13,23 +13,25 @@ const Certify = () => {
     handleSubmit,
     formState: { errors },
   } = useForm();
+  const [cookies] = useCookies();
+  useEffect(() => {
+    console.log(cookies);
+  }, []);
 
   const [uni, setUni] = useState("");
   const [isSearch, setIsSearch] = useState(false);
   const [isTimerStart, setIsTimerStart] = useState(false);
   const [authCode, setAuthCode] = useState("");
-  const [cookies] = useCookies();
   const checkWebMail = (e) => {
     e.preventDefault();
     setAuthCode(e.target[0].value);
-    console.log(cookies);
   };
   const onValid = (data) => {
     console.log(data);
     axios
       .post(`${process.env.REACT_APP_BASE_URL}/app/member/sendAuthCode`, {
-        email: `${"한국외국어대학교"}`,
-        univName: `${"phenomenal312@hufs.ac.kr"}`,
+        email: `${data.emailAdr}`,
+        univName: `${data.uni}`,
       })
       .then((res) => {
         console.log(res.data);
@@ -41,6 +43,10 @@ const Certify = () => {
         }
       })
       .catch((e) => console.log(e));
+  };
+
+  const clear = () => {
+    axios.post(`${process.env.REACT_APP_BASE_URL}/app/member/clear`);
   };
 
   return (
