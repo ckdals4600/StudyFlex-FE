@@ -7,10 +7,10 @@ import axios from "axios";
 import { useCookies } from "react-cookie";
 import { useNavigate } from "react-router-dom";
 import { useRecoilState } from "recoil";
-import { EmailState, loginState } from "../components/atom";
+import { EmailState } from "../components/atom";
 
 function Login() {
-  const navigate = useNavigate(["userToken"]);
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -34,7 +34,6 @@ function Login() {
           console.log(result.email);
           setEmail(result.email);
           setCookies("loginState", true);
-
           navigate("/");
         } else {
           alert("로그인에 실패했습니다.");

@@ -6,6 +6,7 @@ import SelectUni from "../components/SelectUni";
 import axios from "axios";
 import Timer from "../components/Timer";
 import { useCookies } from "react-cookie";
+import { useNavigate } from "react-router-dom";
 
 const Certify = () => {
   const {
@@ -17,24 +18,29 @@ const Certify = () => {
   useEffect(() => {
     console.log(cookies);
   }, []);
-
+  const navigate = useNavigate();
   const [uni, setUni] = useState("");
   const [isSearch, setIsSearch] = useState(false);
   const [isTimerStart, setIsTimerStart] = useState(false);
   const [authCode, setAuthCode] = useState("");
-  const checkWebMail = (e) => {
-    e.preventDefault();
-    setAuthCode(e.target[0].value);
+  const [uniEmail, setUniEmail] = useState("");
+
+  const clear = () => {
+    axios
+      .post(`${process.env.REACT_APP_BASE_URL}/app/member/clear`)
+      .then((res) => console.log(res));
   };
   const onValid = (data) => {
     console.log(data);
+    clear();
+    setUniEmail(data.emailAdr);
+    setUni(data.uni);
     axios
       .post(`${process.env.REACT_APP_BASE_URL}/app/member/sendAuthCode`, {
         email: `${data.emailAdr}`,
         univName: `${data.uni}`,
       })
       .then((res) => {
-        console.log(res.data);
         if (res.data.is_success) {
           alert("인증코드가 학교웹메일로 전송되었습니다.");
           setIsTimerStart(true);
@@ -44,9 +50,32 @@ const Certify = () => {
       })
       .catch((e) => console.log(e));
   };
-
-  const clear = () => {
-    axios.post(`${process.env.REACT_APP_BASE_URL}/app/member/clear`);
+  const checkWebMail = (e) => {
+    e.preventDefault();
+    axios
+      .post(
+        `${process.env.REACT_APP_BASE_URL}/app/member/checkAuthCode`,
+        {
+          webEmail: `${uniEmail}`,
+          univName: `${uni}`,
+          code: `${e.target[0].value}`,
+        },
+        {
+          headers: {
+            Authorization: `${cookies.userToken}`,
+          },
+        }
+      )
+      .then((res) => {
+        console.log(res);
+        if (res.data.is_success) {
+          alert("학교인증에 성공했습니다.");
+          navigate("/mypage");
+        } else {
+          alert("학교인증에 실패했습니다. 인증코드를 확인해주세요.");
+        }
+      })
+      .catch((e) => console.log(e));
   };
 
   return (

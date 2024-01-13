@@ -23,9 +23,7 @@ const MyPage = () => {
               (한국외국어대학교 재학)
             </div>
           </div>
-          <div className="pl-1 text-xs font-bold text-gray-400">
-            {email}
-          </div>
+          <div className="pl-1 text-xs font-bold text-gray-400">{email}</div>
         </div>
         <div className="text-xs border-2 border-black border-solid rounded-md p-1 bg-subColor shadow-md">
           인증완료
