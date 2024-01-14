@@ -36,6 +36,7 @@ const Certify = () => {
     axios
       .post(`${process.env.REACT_APP_BASE_URL}/app/member/sendAuthCode`, {
         email: `${data.emailAdr}`,
+        name: `${data.name}`,
         univName: `${data.uni}`,
       })
       .then((res) => {
@@ -86,10 +87,12 @@ const Certify = () => {
 
       <div className="mt-10 pb-10">
         <form onSubmit={handleSubmit(onValid)}>
-          <div className="text-2xl font-bold border-t-2 pt-5">아이디 입력</div>
+          <div className="text-2xl font-bold border-t-2 pt-5">
+            이름을 입력해주세요
+          </div>
           <input
-            placeholder="아이디 입력"
-            {...register("userId", { required: true })}
+            placeholder="이름 입력"
+            {...register("name", { required: true })}
             aria-invalid={errors.userId ? "true" : "false"}
             className="border-2 border-solid mt-5 w-full h-12 focus:outline-mainColor"
           />
