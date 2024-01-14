@@ -8,7 +8,7 @@ import { useParams } from "react-router-dom";
 
 const Inquiry = () => {
   const { register, handleSubmit } = useForm();
-  const { studyNum } = useParams()
+  const { studyNum } = useParams();
   const onValid = (data) => {
     console.log(data);
   };
@@ -35,7 +35,7 @@ const Inquiry = () => {
         handleQuerySubmit={handleQuerySubmit}
         formTitle="공지사항 검색"
       />
-      <ListTableForm />
+      <ListTableForm apiUrl={"app/notices"} />
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}
