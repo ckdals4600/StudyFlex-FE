@@ -8,7 +8,8 @@ import axios from "axios";
 import { getCookie } from "../components/Cookie";
 
 const MyPage = () => {
-  const cookies = getCookie("userToken");
+  const token = getCookie("userToken");
+
   const navigate = useNavigate();
   const [basicInfo, setBasicInfo] = useRecoilState(getBasicInfo);
   const [isDClicked, setIsDClicked] = useState(false);
@@ -16,7 +17,7 @@ const MyPage = () => {
   useEffect(() => {
     axios
       .get(`${process.env.REACT_APP_BASE_URL}/app/myPage`, {
-        headers: { Authorization: `Bearer ${cookies.userToken}` },
+        headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {
         if (res.data.is_success) {
@@ -97,14 +98,6 @@ const MyPage = () => {
               }}
             >
               내 스터디
-            </div>
-            <div
-              className="text-lg font-bold border-b-2 py-2 hover:bg-subColor hover:cursor-pointer"
-              onClick={() => {
-                navigate("/makestudy");
-              }}
-            >
-              스터디 생성하기
             </div>
           </div>
           <div>

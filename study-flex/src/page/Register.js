@@ -1,16 +1,10 @@
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
-import { IoSearch } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 import Terms from "../assets/terms/term";
 import SearchInput from "../components/SearchInput";
 
 const Register = () => {
   const [isChecked, setIsChecked] = useState(false);
-  const { register, handleSubmit } = useForm();
-  const onValid = (data) => {
-    console.log(data);
-  };
   const navigate = useNavigate();
   const onCertifyClick = () => {
     isChecked ? navigate("./certify") : alert("약관에 동의가 필요합니다.");
