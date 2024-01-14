@@ -226,6 +226,72 @@ const Study = () => {
     }
   };
 
+  const getNotices = async () => {
+    try {
+      const response = await axios.get(
+        `${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/notice`
+      );
+
+      if (response.data.is_success) {
+        const notices = response.data.result.notices;
+
+        // 지정된 위치의 HTML 요소를 선택합니다.
+        const containerElement = document.querySelector("#notice-board");
+
+        // 항상 표시할 개수를 설정합니다.
+        const displayCount = 3;
+        const loopCount = Math.max(notices.length, displayCount);
+
+        for (let i = 0; i < loopCount; i++) {
+          const divElement = document.createElement("div");
+          divElement.className = "flex border-b border-black";
+
+          const div1Element = document.createElement("div");
+          div1Element.className = "w-1/3 p-4 border-r-0";
+          divElement.appendChild(div1Element);
+
+          const div2Element = document.createElement("div");
+          div2Element.className = "w-2/3 p-4";
+          divElement.appendChild(div2Element);
+          console.log("legnth: ", notices.length);
+          console.log("i = ", i);
+          // 공지사항이 있는 경우에만 내용을 추가합니다.
+          if (i < notices.length) {
+            // 날짜 데이터에서 년-월-일 부분만 추출합니다.
+            const date = new Date(notices[i].createAt)
+              .toISOString()
+              .split("T")[0];
+            div1Element.textContent = `${date} -`;
+            div2Element.textContent = notices[i].title;
+          }
+          containerElement.appendChild(divElement);
+        }
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    getNotices();
+  }, []); // 빈 배열을 두 번째 인자로 전달
+
+  const participateInStudy = async () => {
+    try {
+      const response = await axios.post(
+        `${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/participation`
+      );
+
+      if (response.data.is_success) {
+        alert("참여가 완료되었습니다.");
+      } else {
+        alert("참여에 실패하였습니다. 잠시 후 다시 시도해주세요.");
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <div className="sm:px-20 md:px-56 mx-2 py-5">
       <SearchInput />
@@ -272,7 +338,10 @@ const Study = () => {
           </div>
           {studyStatus === "RECRUITING" && (
             <div>
-              <button className="border border-black rounded-lg py-1 px-3 mt-5 bg-mainColor shadow-xl">
+              <button
+                className="border border-black rounded-lg py-1 px-3 mt-5 bg-mainColor shadow-xl"
+                onClick={participateInStudy}
+              >
                 참여하기
               </button>
             </div>
@@ -287,20 +356,10 @@ const Study = () => {
       </div>
       <hr />
       <div className="mt-10 font-bold text-center">스터디 공지사항</div>
-      <div className="flex flex-col my-20 border border-black font-bold">
-        <div className="flex border-b border-black">
-          <div className="w-1/3 p-4 border-r-0">23.11.15 -</div>
-          <div className="w-2/3 p-4">“다음주 스터디 필수 준비물 !”</div>
-        </div>
-        <div className="flex border-b border-black">
-          <div className="w-1/3 p-4 border-r-0">23.11.21 -</div>
-          <div className="w-2/3 p-4">11월 마지막 주 스터디 과제 정리...</div>
-        </div>
-        <div className="flex">
-          <div className="w-1/3 p-4 border-r-0">23.09.11 -</div>
-          <div className="w-1/2 p-4">“앞으로 잘 해봐요~!”</div>
-        </div>
-      </div>
+      <div
+        className="flex flex-col my-20 border border-black font-bold"
+        id="notice-board"
+      ></div>
       <div className="flex font-bold mb-20">
         <button
           onClick={handleClick}
