@@ -4,14 +4,14 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useCookies } from "react-cookie";
 import { HashLoader } from "react-spinners";
 import { EmailState } from "./atom";
-import { useRecoilState } from "recoil";
+import { useSetRecoilState } from "recoil";
 
 export default function NaverLogin() {
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
   const code = searchParams.get("code");
-  const [cookies, setCookie] = useCookies();
-  const [email, setEmail] = useRecoilState(EmailState);
+  const [cookie, setCookie] = useCookies();
+  const setEmail = useSetRecoilState(EmailState);
   const navigate = useNavigate();
   const getToken = () => {
     axios

@@ -11,7 +11,7 @@ export default function Naver() {
         onClick={handleNaver}
         src={naver}
         alt="네이버 로그인"
-        className="md:w-12 w-10 rounded-full"
+        className="md:w-12 w-10 rounded-full hover:cursor-pointer"
       />
     </>
   );

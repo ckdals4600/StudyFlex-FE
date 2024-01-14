@@ -6,7 +6,7 @@ import Naver from "../components/Naver";
 import axios from "axios";
 import { useCookies } from "react-cookie";
 import { useNavigate } from "react-router-dom";
-import { useRecoilState } from "recoil";
+import { useRecoilState, useSetRecoilState } from "recoil";
 import { EmailState } from "../components/atom";
 
 function Login() {
@@ -17,7 +17,7 @@ function Login() {
     formState: { errors },
   } = useForm();
   const [cookies, setCookies] = useCookies();
-  const [email, setEmail] = useRecoilState(EmailState);
+  const setEmail = useSetRecoilState(EmailState);
 
   const onSubmit = (data) => {
     axios

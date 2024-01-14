@@ -22,16 +22,14 @@ const Certify = () => {
   const [uni, setUni] = useState("");
   const [isSearch, setIsSearch] = useState(false);
   const [isTimerStart, setIsTimerStart] = useState(false);
-  const [authCode, setAuthCode] = useState("");
   const [uniEmail, setUniEmail] = useState("");
 
   const clear = () => {
     axios
       .post(`${process.env.REACT_APP_BASE_URL}/app/member/clear`)
-      .then((res) => console.log(res));
+      .then((res) => console.log(res.data));
   };
   const onValid = (data) => {
-    console.log(data);
     clear();
     setUniEmail(data.emailAdr);
     setUni(data.uni);
@@ -67,12 +65,11 @@ const Certify = () => {
         }
       )
       .then((res) => {
-        console.log(res);
         if (res.data.is_success) {
           alert("학교인증에 성공했습니다.");
           navigate("/mypage");
         } else {
-          alert("학교인증에 실패했습니다. 인증코드를 확인해주세요.");
+          alert("인증에 실패했습니다.");
         }
       })
       .catch((e) => console.log(e));

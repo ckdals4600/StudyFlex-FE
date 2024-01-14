@@ -14,8 +14,6 @@ import Register from "./page/Register";
 import Certify from "./page/Certify";
 import Announce from "./page/Announce";
 import Notfound from "./page/Notfound";
-import { useRecoilValue } from "recoil";
-import { loginState } from "./components/atom";
 import KakaoLogin from "./components/KakaoLogin";
 import NaverLogin from "./components/NaverLogin";
 import ChangeInfo from "./page/ChangeInfo";
