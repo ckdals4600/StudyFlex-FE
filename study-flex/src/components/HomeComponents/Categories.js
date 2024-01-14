@@ -5,7 +5,7 @@ import { useRecoilValue } from 'recoil';
 import { loginState } from "../atom"
 import { getCookie } from '../Cookie';
 
-const icons = [
+export const icons = [
     { id: 1, name: "독서" },
     { id: 2, name: "자격증" },
     { id: 3, name: "회화" },
