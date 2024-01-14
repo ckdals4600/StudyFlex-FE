@@ -11,6 +11,7 @@ flex flex-col items-center h-full
 const TeamRank = () => {
     const token = getCookie("userToken")
     const [data, setData] = useState([])
+    const [loading, setLoading] = useState(false)
 
     useEffect(() => {
         axios.get(`${process.env.REACT_APP_BASE_URL}/app/studies/ranking`, {
@@ -34,6 +35,7 @@ const TeamRank = () => {
                 } else {
                     setData(result);
                 }
+                setLoading(true)
 
                 //setData(result)
             })
@@ -42,7 +44,7 @@ const TeamRank = () => {
     return (
         <div>
             <span className='font-bold flex items-center'><img src='imgs/Crown.png' className='mr-2' />Team Rank</span>
-            <div className='grid grid-cols-3 shadow-md border h-40'>
+            {loading ? <div className='grid grid-cols-3 shadow-md border h-40'>
                 {data?.map((item, i) => item.rank !== "" ?
                     <div key={i} className={cls(' p-2 w-full ', item.rank !== 3 ? "border-r" : "")}>
                         <div className='font-bold border-b'>
@@ -67,7 +69,12 @@ const TeamRank = () => {
                     </div>
 
                 )}
-            </div>
+            </div> : <div className='h-40 flex justify-center items-center border'>
+                <span className="loading loading-dots loading-md"></span>
+
+            </div>}
+
+
         </div>
     );
 };

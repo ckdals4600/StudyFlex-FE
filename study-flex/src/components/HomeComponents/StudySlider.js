@@ -8,6 +8,7 @@ import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
 
 import "./style.css"
+import { getCookie } from '../Cookie';
 
 const result = [
     {
@@ -32,10 +33,16 @@ const StudySlider = ({ isNew }) => {
     const title = isNew ? "새로 등록된 스터디에요" : "현재 모집 중인 스터디에요"
     const url = isNew ? "/app/studies/latest" : "app/studies/open"
 
+    const token = getCookie("userToken");
+
     const [data, setData] = useState()
 
     useEffect(() => {
-        axios.get(`${process.env.REACT_APP_BASE_URL}${url}`).then(res => {
+        axios.get(`${process.env.REACT_APP_BASE_URL}${url}`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            }
+        }).then(res => {
             console.log(res)
             setData(res.data.reult)
 

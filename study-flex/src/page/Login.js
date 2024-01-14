@@ -6,15 +6,19 @@ import Naver from "../components/Naver";
 import axios from "axios";
 import { useCookies } from "react-cookie";
 import { useNavigate } from "react-router-dom";
+import { useRecoilState } from "recoil";
+import { EmailState } from "../components/atom";
 
 function Login() {
-  const navigate = useNavigate(["userToken"]);
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
   const [cookies, setCookies] = useCookies();
+  const [email, setEmail] = useRecoilState(EmailState);
+
   const onSubmit = (data) => {
     axios
       .post("http://43.202.229.53:8080/app/member/login", {
@@ -22,10 +26,17 @@ function Login() {
         password: `${data.pw}`,
       })
       .then((res) => {
+        console.log(res);
         if (res.data.is_success) {
-          const result = res.data.result
-          setCookies("userToken", result.split(" ")[1]);
-          navigate("/mypage");
+          const result = res.data.result;
+          console.log(result);
+          setCookies("userToken", result.token.split(" ")[1]);
+          console.log(result.email);
+          setEmail(result.email);
+          setCookies("loginState", true);
+          navigate("/");
+        } else {
+          alert("로그인에 실패했습니다.");
         }
       })
       .catch((e) => console.log(e));

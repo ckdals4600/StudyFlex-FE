@@ -4,15 +4,24 @@ import axios from "axios";
 import SearchInput from "../components/SearchInput";
 import { useNavigate } from "react-router-dom";
 import AlertModal from "../components/AlertModal";
+import { getCookie } from "../components/Cookie";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import { EmailState } from "../components/atom";
+import { useRecoilState } from "recoil";
+import { studyIdState } from "../components/atom";
 
 const MakeStudy = () => {
-  const token =
-    "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJnZ3NvbmcwMzI4QG5hdmVyLmNvbSIsImF1dGgiOiJST0xFX1VTRVIiLCJleHAiOjE3MDQ4OTQ5OTR9.TE1GRniqbAl5AjEvLZUX8BIknhPhPB9JNN2UfpGjZlvuWpYB63d5iDaO0utR1DCpRDls_J-D2S8fGIkNV_A77g";
+  //const token = getCookie("userToken");
+  //console.log(token);
+  //const userEmail = useRecoilValue(EmailState);
+  //console.log("email: ", userEmail);
 
   const { register, handleSubmit } = useForm();
   const onValid = (data) => {
     console.log(data);
   };
+
+  const [studyId, setStudyId] = useState(null);
 
   const [mainImg, setMainImg] = useState(null);
   const [tempImgURL, setTempImgURL] = useState("");
@@ -31,15 +40,21 @@ const MakeStudy = () => {
   };
 
   const confirmImg = () => {
-    //console.log("confirmImg called");
+    console.log("confirmImg called", mainImg);
   };
 
   useEffect(() => {
     // tempImgFile이 업데이트되면 mainImg를 설정
-    if (tempImgURL) {
-      setMainImg(tempImgURL);
+    if (tempImgFile) {
+      setMainImg(tempImgFile);
     }
-  }, [tempImgURL]);
+  }, [tempImgFile]);
+
+  useEffect(() => {
+    // mainImg가 업데이트되면 로그 출력
+    console.log(mainImg);
+    console.log(mainImg instanceof File);
+  }, [mainImg]);
 
   const [studyName, setStudyName] = useState("");
   const [duplicationCheckResult, setDuplicationCheckResult] = useState(null);
@@ -52,11 +67,14 @@ const MakeStudy = () => {
           params: {
             study_name: studyName,
           },
+          headers: {
+            Authorization: `Bearer ${getCookie("userToken")}`,
+          },
         }
       );
 
       const data = response.data;
-      console.dir(data);
+      console.log(data);
 
       if (data.code === 1000) {
         setDuplicationCheckResult("사용 가능합니다.");
@@ -84,15 +102,15 @@ const MakeStudy = () => {
     { id: 1, name: "독서", selected: false },
     { id: 2, name: "자격증", selected: false },
     { id: 3, name: "회화", selected: false },
-    { id: 4, name: "토익", selected: false },
-    { id: 5, name: "패션", selected: false },
-    { id: 6, name: "운동", selected: false },
-    { id: 7, name: "음악", selected: false },
-    { id: 8, name: "코딩", selected: false },
-    { id: 9, name: "경제", selected: false },
-    { id: 10, name: "외국어", selected: false },
-    { id: 11, name: "시험기간", selected: false },
-    { id: 12, name: "전공", selected: false },
+    { id: 4, name: "음악", selected: false },
+    { id: 5, name: "코딩", selected: false },
+    { id: 6, name: "패션", selected: false },
+    { id: 7, name: "토익", selected: false },
+    { id: 8, name: "운동", selected: false },
+    { id: 9, name: "외국어", selected: false },
+    { id: 10, name: "전공", selected: false },
+    { id: 11, name: "경제", selected: false },
+    { id: 12, name: "시험기간", selected: false },
   ]);
 
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -108,8 +126,10 @@ const MakeStudy = () => {
 
   useEffect(() => {
     const selected = categories.find((category) => category.selected);
-    setSelectedCategory(selected ? selected.id : null);
+    setSelectedCategory(selected ? selected.name : null);
   }, [categories]);
+
+  //console.log(categories);
 
   const [weekCount, setWeekCount] = useState(1);
   const increaseWeek = () => setWeekCount(weekCount + 1);
@@ -119,8 +139,6 @@ const MakeStudy = () => {
     }
   };
 
-  const uuid = require("uuid");
-
   const submitStudy = async () => {
     if (!selectedCategory) {
       alert("카테고리를 선택해주세요.");
@@ -128,70 +146,45 @@ const MakeStudy = () => {
     }
 
     //const token = localStorage.getItem("userToken");
-    console.log(token);
+    //console.log(token);
 
     console.log(mainImg);
     console.log(selectedCategory);
 
-    const studyData = {
-      studyId: uuid.v4(),
-      thumbnailUrl: mainImg, // "thumbnail_url" 대신 "thumbnailUrl" 사용
-      memberId: "ggsong0328@naver.com",
-      studyName: studyName, // "study_name" 대신 "studyName" 사용
-      maxMembers: participantCount, // "max_members" 대신 "maxMembers" 사용
-      categoryName: categories.find((category) => category.selected).name, // "category_name" 대신 "categoryName" 사용
-      targetWeek: weekCount, // "target_week" 대신 "targetWeek" 사용
-    };
-    console.log(studyData.studyId);
-
-    /*var json = JSON.stringify({
-      member_id: "김이안",
-      study_name: studyName,
-      max_members: participantCount,
-      category_name: categories.find((category) => category.selected).name,
-      target_week: weekCount,
-    });
-
-    //const formData = new FormData();
-    //const blob = new Blob([json], { type: "application/json" });
-    //formData.append("thumbnail_url", mainImg);
-    //formData.append("body", blob);
-    //formData.append("member_id", "김이안");
-    //formData.append("study_name", studyName);
-    //formData.append("max_members", participantCount);
-    /*formData.append(
+    const formData = new FormData();
+    formData.append("thumbnail_url", mainImg);
+    formData.append("study_name", studyName);
+    formData.append("max_members", participantCount);
+    formData.append(
       "category_name",
       categories.find((category) => category.selected).name
-    );*/
-    //formData.append("target_week", weekCount);
+    );
+    formData.append("target_week", weekCount);
+    for (let pair of formData.entries()) {
+      console.log(pair[0] + ", " + pair[1]);
+    }
 
     try {
       const response = await axios.post(
         `${process.env.REACT_APP_BASE_URL}/app/studies`,
-        studyData,
+        formData,
         {
           headers: {
-            accept: "application/json",
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${getCookie("userToken")}`,
           },
         }
       );
 
       if (response.status === 200) {
         console.log("성공");
+        setStudyId(response.data.result.studyId);
       } else {
         console.log("실패");
       }
-
-      // FormData 내용을 콘솔에 출력
-      /*for (let pair of formData.entries()) {
-        console.log(pair[0] + ", " + typeof pair[1]);
-      }*/
-
       return true;
     } catch (error) {
       console.error("오류 발생: ", error);
-      console.log(studyData);
+      console.log(formData);
       return false;
     }
   };
@@ -208,7 +201,7 @@ const MakeStudy = () => {
   }
 
   const goToPage = () => {
-    const pageToGo = "/study";
+    const pageToGo = `/study/${studyId}`;
     navigate(pageToGo);
   };
 

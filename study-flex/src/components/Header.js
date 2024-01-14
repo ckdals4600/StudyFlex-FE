@@ -3,6 +3,7 @@ import { LuUser2 } from "react-icons/lu";
 import logo from "../assets/icons/study_flex_logo.svg";
 import { Link, useNavigate } from "react-router-dom";
 import AlertModal from "./AlertModal";
+import { getCookie } from "./Cookie";
 
 export function cls(...classnames) {
   return classnames.join(" ");
@@ -20,19 +21,16 @@ const menuBarTexts = [
 const Header = () => {
   const [menuClick, setMenuClick] = useState(false);
   const navigate = useNavigate()
-  const [modal, setModal] = useState(false)
+  const login = getCookie("loginState")
 
   const onClickBtn = (link) => {
     if (link === "준비중") {
       setMenuClick(false)
-      setModal(true)
-      setTimeout(() => setModal(false), 2000)
+      document.getElementById('my_modal_3').showModal()
     } else navigate(`/${link}`)
   }
 
-  const closeModal = () => {
-    setModal(false)
-  }
+
 
   return (
     <div className="flex justify-between items-center p-2 py-5">
@@ -66,7 +64,7 @@ const Header = () => {
           ))}
         </div>
       </div>
-      <Link to="/mypage">
+      <Link to={login ? "/mypage" : "/signin"}>
         <LuUser2 size={20} />
       </Link>
       {menuClick ? (
@@ -102,11 +100,15 @@ const Header = () => {
           </div>
         </div>
       ) : null}
-      <AlertModal
-        isOpen={modal}
-        closeModal={closeModal}
-        goToPage={() => { }}
-        message="준비 중인 기능입니다" />
+      <dialog id="my_modal_3" class="modal">
+        <div class="modal-box">
+          <form method="dialog">
+            <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 focus:border-none ">✕</button>
+          </form>
+          <h3 class="font-bold text-lg">준비 중</h3>
+          <p class="py-4">개발 중인 기능입니다. 잠시만 기다려주세요!</p>
+        </div>
+      </dialog>
     </div>
   );
 };

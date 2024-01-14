@@ -1,12 +1,16 @@
-import { React, useState } from "react";
+import { React, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation, useParams } from "react-router-dom";
 import SearchInput from "../components/SearchInput";
 import Footer from "../components/Footer";
 import CustomCheckbox from "../components/StudyComponent/CustomCheckbox";
 import AlertModal from "../components/AlertModal";
+import axios from "axios";
+import { getCookie } from "../components/Cookie";
 
 const Study = () => {
+  const studyId = useParams().studyId;
+  console.log(studyId);
   const { register, handleSubmit } = useForm();
   const onValid = (data) => {
     console.log(data);
@@ -28,8 +32,198 @@ const Study = () => {
   }
 
   const goToPage = () => {
-    const pageToGo = "/study";
+    const pageToGo = `/study/${studyId}`;
     navigate(pageToGo);
+  };
+
+  useEffect(() => {
+    axios
+      .get(`${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/progress`)
+      .then(function (response) {
+        console.log(response);
+        if (response.data.is_success) {
+          const result = response.data.result;
+
+          // averageRate를 반올림하여 최종 진행율을 얻습니다.
+          const table = document.querySelector(".bg-white");
+          console.log(result);
+          for (const data of result) {
+            const row = document.createElement("tr");
+            row.classList.add("border-y", "border-black");
+
+            const weekElement = document.createElement("td");
+            weekElement.textContent = `${data.week}주차`;
+            weekElement.classList.add(
+              "px-6",
+              "py-4",
+              "whitespace-no-wrap",
+              "border-r",
+              "border-black"
+            );
+
+            const dateElement = document.createElement("td");
+            dateElement.textContent = data.start_date;
+            dateElement.classList.add(
+              "px-6",
+              "py-4",
+              "whitespace-no-wrap",
+              "border-r",
+              "border-black"
+            );
+
+            const rateElement = document.createElement("td");
+            const rateDiv = document.createElement("div");
+            rateDiv.style.width = "100%"; // 프로그레스 바 전체 너비 설정
+            rateDiv.style.backgroundColor = "#f3f3f3"; // 프로그레스 바 배경색 설정
+            rateDiv.style.borderRadius = "5px"; // 프로그레스 바 모서리 둥글게 설정
+
+            const rateInnerDiv = document.createElement("div");
+            rateInnerDiv.style.width = data.participant_rate + "%";
+            rateInnerDiv.style.height = "20px"; // 프로그레스 바 높이 설정
+            rateInnerDiv.style.backgroundColor = "#4caf50"; // 프로그레스 바 채우는 색 설정
+            rateInnerDiv.style.borderRadius = "5px"; // 프로그레스 바 모서리 둥글게 설정
+
+            rateDiv.appendChild(rateInnerDiv);
+            rateElement.appendChild(rateDiv);
+            rateElement.classList.add(
+              "px-6",
+              "py-4",
+              "whitespace-no-wrap",
+              "border-r",
+              "border-black"
+            );
+
+            const completedElement = document.createElement("td");
+            completedElement.classList.add(
+              "px-6",
+              "py-4",
+              "whitespace-no-wrap",
+              "text-right",
+              "text-sm",
+              "leading-5",
+              "font-medium"
+            );
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = data.completed;
+
+            checkbox.addEventListener("change", async (e) => {
+              if (e.target.checked) {
+                try {
+                  const response = await axios.get(
+                    `${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/completed?week=${data.week}`
+                  );
+                  console.log(response);
+                  // 여기서 응답에 따른 추가 처리를 수행합니다.
+                } catch (error) {
+                  console.log(error);
+                }
+              }
+            });
+
+            completedElement.appendChild(checkbox);
+
+            row.appendChild(weekElement);
+            row.appendChild(dateElement);
+            row.appendChild(rateElement);
+            row.appendChild(completedElement);
+
+            table.appendChild(row);
+          }
+        }
+      })
+      .catch(function (error) {
+        console.log(error);
+      });
+  }, []);
+
+  const [currentMember, setCurrentMember] = useState(null);
+  const [maxMember, setMaxMember] = useState(null);
+  const [studyStatus, setStudyStatus] = useState("");
+  const [totalRate, setTotalRate] = useState(null);
+
+  axios
+    .get(`${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/details`)
+    .then(function (response) {
+      if (response.data.is_success) {
+        const result = response.data.result;
+        console.log(result);
+        setCurrentMember(result.current_members);
+        console.log(currentMember);
+        setMaxMember(result.max_members);
+        setStudyStatus(result.study_status);
+        setTotalRate(result.total_progress_rate);
+      }
+    })
+    .catch(function (error) {
+      console.log(error);
+    });
+
+  const postNotice = (title, content) => {
+    const formData = new FormData();
+    formData.append("title", title);
+    formData.append("content", content);
+    for (let pair of formData.entries()) {
+      console.log(pair[0] + ", " + pair[1]);
+    }
+    axios
+      .post(
+        `${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/postNotice`,
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${getCookie("userToken")}`,
+            "Content-Type": "application/json",
+          },
+        }
+      )
+      .then(function (response) {
+        console.log(response);
+      })
+      .catch(function (error) {
+        console.log(error);
+      });
+  };
+
+  const checkAuthority = async () => {
+    let isLeader = false;
+
+    await axios
+      .get(
+        `${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/checkAuthority`
+      )
+      .then(function (response) {
+        console.log(response);
+        if (response.data.is_success) {
+          console.log("성공");
+          if (response.data.result.authority === "leader") {
+            isLeader = true;
+          }
+        }
+      })
+      .catch(function (error) {
+        console.log(error);
+      });
+
+    return isLeader;
+  };
+
+  const handleClick = async () => {
+    const isLeader = await checkAuthority();
+    console.log(isLeader);
+    if (!isLeader) {
+      alert("팀장 전용 기능입니다.");
+      return;
+    }
+    const title = window.prompt("공지 제목을 입력하세요");
+    const content = window.prompt("공지 내용을 입력하세요");
+
+    if (title && content) {
+      postNotice(title, content);
+    } else {
+      alert("공지 제목과 내용을 모두 입력해주세요.");
+    }
   };
 
   return (
@@ -61,70 +255,7 @@ const Study = () => {
                   </tr>
                 </thead>
                 <tbody class="bg-white divide-y text-center">
-                  <tr class="border-y border-black">
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      1주차
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      23.12.04
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      <div class="w-full h-4 border border-black  rounded-3xl">
-                        <div class="h-3.5 bg-gradient-to-r from-white to-mainColor leading-none py-1 text-center text-white rounded-3xl w-4/4"></div>
-                      </div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap text-right text-sm leading-5 font-medium">
-                      <CustomCheckbox />
-                    </td>
-                  </tr>
-                  <tr class="border-y border-black">
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      2주차
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      24.1.3
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      <div class="w-full h-4 border border-black  rounded-3xl">
-                        <div class="h-3.5 bg-gradient-to-r from-white to-mainColor leading-none py-1 text-center text-white rounded-3xl w-3/4"></div>
-                      </div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap text-right text-sm leading-5 font-medium">
-                      <CustomCheckbox />
-                    </td>
-                  </tr>
-                  <tr class="border-y border-black">
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      3주차
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      24.1.10
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      <div class="w-full h-4 border border-black  rounded-3xl">
-                        <div class="h-3.5 bg-gradient-to-r from-white to-mainColor leading-none py-1 text-center text-white rounded-3xl w-3/4"></div>
-                      </div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap text-right text-sm leading-5 font-medium ">
-                      <CustomCheckbox />
-                    </td>
-                  </tr>
-                  <tr class="border-y border-black">
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      4주차
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      24.1.7
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap border-r border-black">
-                      <div class="w-full h-4 border border-black  rounded-3xl">
-                        <div class="h-3.5 bg-gradient-to-r from-white to-mainColor leading-none py-1 text-center text-white rounded-3xl w-0"></div>
-                      </div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-no-wrap text-right text-sm leading-5 font-medium">
-                      <CustomCheckbox />
-                    </td>
-                  </tr>
+                  <tr class="border-y border-black"></tr>
                 </tbody>
               </table>
             </div>
@@ -132,18 +263,26 @@ const Study = () => {
         </div>
       </div>
       <div className="flex my-10 font-bold text-center">
-        <div className="w-1/3 text-3xl text">🔥40%</div>
+        <div className="w-1/3 text-3xl text">
+          🔥{(totalRate || 0).toFixed(2)}%
+        </div>
         <div className="w-1/3">
-          <div className="text-xl">모집중</div>
-          <div>
-            <button className="border border-black rounded-lg py-1 px-3 mt-5 bg-mainColor shadow-xl">
-              참여하기
-            </button>
+          <div className="text-xl">
+            {studyStatus === "RECRUITING" ? "모집중" : "모집완료"}
           </div>
+          {studyStatus === "RECRUITING" && (
+            <div>
+              <button className="border border-black rounded-lg py-1 px-3 mt-5 bg-mainColor shadow-xl">
+                참여하기
+              </button>
+            </div>
+          )}
         </div>
         <div className="w-1/3">
           <div className="text-3xl">👥</div>
-          <div>(4/5)명</div>
+          <div>
+            {currentMember}/{maxMember}
+          </div>
         </div>
       </div>
       <hr />
@@ -163,7 +302,10 @@ const Study = () => {
         </div>
       </div>
       <div className="flex font-bold mb-20">
-        <button onClick={openModal} className="w-1/2 grid justify-items-center">
+        <button
+          onClick={handleClick}
+          className="w-1/2 grid justify-items-center"
+        >
           <img src="Vector.png" width="32px" height="32px"></img>
           <div>공지하기</div>
         </button>
