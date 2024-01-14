@@ -70,7 +70,7 @@ const MakeStudy = () => {
             study_name: studyName,
           },
           headers: {
-            Authorization: `Bearer ${getCookie("userToken")}`,
+            Authorization: `Bearer ${token}`,
           },
         }
       );
