@@ -19,7 +19,6 @@ export default function MyStudy() {
         },
       })
       .then((res) => {
-        console.log(res);
         setCount(res.data.result.count);
         if (res.data.is_success) {
           setMyStudy(res.data.result.myStudyList);
@@ -33,7 +32,6 @@ export default function MyStudy() {
         alert("토큰 만료, 다시 로그인 해주시기 바랍니다.");
       });
   }, []);
-  console.log(count);
   return (
     <div className="sm:px-20 md:px-56 mx-2 py-5">
       <SearchInput />
