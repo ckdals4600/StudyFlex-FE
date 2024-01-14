@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-const ListTableForm = ({ apiUrl }) => {
-  const [data, setData] = useState({ noticeList: [], totalPages: 0, page: 0 });
+const ListTableForm = ({ apiUrl, listName }) => {
+  const [data, setData] = useState({ list: [], totalPages: 0, page: 0 });
 
   useEffect(() => {
     const fetchData = async () => {
       const result = await axios.get(
         `${process.env.REACT_APP_BASE_URL}/${apiUrl}`
       );
-      setData(result.data.result);
+      setData({ ...result.data.result, list: result.data.result[listName] });
     };
 
     fetchData();
-  }, []);
+  }, [apiUrl, listName]);
 
   const handleClick = async (id) => {
     const result = await axios.get(
@@ -32,12 +32,12 @@ const ListTableForm = ({ apiUrl }) => {
           </tr>
         </thead>
         <tbody>
-          {data.noticeList.map((item, index) => (
+          {data.list.map((item, index) => (
             <tr key={index} className="border-b border-black h-14">
-              <td className="p-2" onClick={() => handleClick(item.id)}>
+              <td className="p-2 pl-5" onClick={() => handleClick(item.id)}>
                 {item.title}
               </td>
-              <td className="p-2">{item.views}</td>
+              <td className="p-2 pl-16">{item.views}</td>
             </tr>
           ))}
         </tbody>
