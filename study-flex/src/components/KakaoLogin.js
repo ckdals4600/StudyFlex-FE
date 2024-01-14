@@ -1,16 +1,15 @@
 import axios from "axios";
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useCookies } from "react-cookie";
 import { HashLoader } from "react-spinners";
 import { useSetRecoilState } from "recoil";
 import { EmailState } from "./atom";
+import { setCookie } from "./Cookie";
 
 export default function KakaoLogin() {
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
   const code = searchParams.get("code");
-  const [cookies, setCookie] = useCookies();
   const setEmail = useSetRecoilState(EmailState);
   const navigate = useNavigate();
   const getToken = () => {

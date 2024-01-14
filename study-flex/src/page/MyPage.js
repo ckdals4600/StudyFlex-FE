@@ -1,20 +1,19 @@
 import React, { useEffect, useState } from "react";
 import Person from "../assets/icons/personIcon.svg";
-import { useCookies } from "react-cookie";
 import { useNavigate } from "react-router-dom";
 import { useRecoilState } from "recoil";
 import { getBasicInfo } from "../components/atom";
 import DeleteMember from "../components/DeleteMember";
 import axios from "axios";
+import { getCookie } from "../components/Cookie";
 
 const MyPage = () => {
-  const [cookies, setCookies] = useCookies();
+  const cookies = getCookie("userToken");
   const navigate = useNavigate();
   const [basicInfo, setBasicInfo] = useRecoilState(getBasicInfo);
   const [isDClicked, setIsDClicked] = useState(false);
 
   useEffect(() => {
-    console.log(cookies);
     axios
       .get(`${process.env.REACT_APP_BASE_URL}/app/myPage`, {
         headers: { Authorization: `Bearer ${cookies.userToken}` },
