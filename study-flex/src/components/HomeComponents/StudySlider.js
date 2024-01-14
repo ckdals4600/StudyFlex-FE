@@ -9,6 +9,7 @@ import 'swiper/css/pagination';
 
 import "./style.css"
 import { getCookie } from '../Cookie';
+import { Link } from 'react-router-dom';
 
 const result = [
     {
@@ -31,7 +32,7 @@ const result = [
     },]
 const StudySlider = ({ isNew }) => {
     const title = isNew ? "새로 등록된 스터디에요" : "현재 모집 중인 스터디에요"
-    const url = isNew ? "/app/studies/latest" : "app/studies/open"
+    const url = isNew ? "/app/studies/latest" : "/app/studies/open"
 
     const token = getCookie("userToken");
 
@@ -43,8 +44,8 @@ const StudySlider = ({ isNew }) => {
                 Authorization: `Bearer ${token}`,
             }
         }).then(res => {
-            console.log(res)
-            setData(res.data.reult)
+            console.log("스터디즈", res)
+            setData(res.data.result)
 
         }).catch(err => console.log(err))
     }, [])
@@ -63,27 +64,24 @@ const StudySlider = ({ isNew }) => {
                     slideShadows: false,
                 }}
                 modules={[EffectCoverflow]}
+                className='my-4'
             > {
-                    result === undefined ?
+                    data === undefined ?
                         <SwiperSlide>
                             진행 중인 스터디가 없습니다.
                         </SwiperSlide>
-                        : result.map((item, i) =>
-                            <SwiperSlide className=' bg-white rounded-lg' key={i}>
-                                <div className='absolute top-0 space-y-4 w-full'>
-                                    <img src="imgs/python.png" className='rounded-t-lg  w-full h-32 object-cover border-b' />
-                                    <div className='flex items-end justify-between px-1'>
+                        : data?.map((item, i) =>
+                            <SwiperSlide className=' bg-white rounded-lg  relative' key={i}>
+                                <Link to={`/study/${item.studyId}`} className='absolute top-0 space-y-4 w-full'>
+                                    <img src="imgs/python.png" className='rounded-t-lg h-28 w-full object-cover border-b' />
+                                    <div className='sm:flex items-end justify-between px-1'>
                                         <div className='flex flex-col font-bold'>
                                             <span>{item.studyName}</span>
-                                            <span>참여 인원: ({item.currentMembers}/{item.maxMembers}) 명</span>
+                                            <span><span className='hidden xs:inline-block'>참여 인원: </span>({item.currentMembers}/{item.maxMembers}) 명</span>
                                         </div>
                                         <button className='btn btn-xs bg-mainColor hover:bg-mainColor text-xs h-auto ' >{item.studyStatus}</button>
                                     </div>
-                                </div>
-
-
-
-
+                                </Link>
                             </SwiperSlide>
                         )
 
