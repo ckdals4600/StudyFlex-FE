@@ -23,7 +23,6 @@ const MakeStudy = () => {
   };
 
   const [studyId, setStudyId] = useState(null);
-  const [cookies, setCookies] = useCookies();
   const [mainImg, setMainImg] = useState(null);
   const [tempImgURL, setTempImgURL] = useState("");
   const [tempImgFile, setTempImgFile] = useState(null);
@@ -43,9 +42,10 @@ const MakeStudy = () => {
   const confirmImg = () => {
     console.log("confirmImg called", mainImg);
   };
+  const token = getCookie("userToken");
 
   useEffect(() => {
-    console.log(cookies);
+    console.log(token);
     // tempImgFile이 업데이트되면 mainImg를 설정
     if (tempImgFile) {
       setMainImg(tempImgFile);
