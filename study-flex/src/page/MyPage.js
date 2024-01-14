@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import Person from "../assets/icons/personIcon.svg";
 import { useCookies } from "react-cookie";
 import { useNavigate } from "react-router-dom";
-import { useRecoilState, useRecoilValue } from "recoil";
-import { EmailState, getBasicInfo } from "../components/atom";
+import { useRecoilState } from "recoil";
+import { getBasicInfo } from "../components/atom";
 import DeleteMember from "../components/DeleteMember";
 import axios from "axios";
 
@@ -39,7 +39,7 @@ const MyPage = () => {
           <div>
             <div className="flex justify-center items-center gap-4">
               <div className="md:text-3xl sm:text-xl font-bold">
-                {basicInfo.name === "null"
+                {basicInfo.name === null || basicInfo.name === "null"
                   ? basicInfo.email.split("@")[0]
                   : basicInfo.name}
                 님
@@ -52,8 +52,8 @@ const MyPage = () => {
                 )
               </div>
             </div>
-            <div className="pl-1 text-xs font-bold text-gray-400">
-              {basicInfo.email}
+            <div className="pl-1 text-xl text-gray-400">
+              {basicInfo.email.includes("@") ? basicInfo.email : `kakao member`}
             </div>
           </div>
           {basicInfo.schoolCertification ? (
@@ -93,7 +93,7 @@ const MyPage = () => {
             <div
               className="text-lg font-bold border-b-2 py-2 hover:bg-subColor hover:cursor-pointer"
               onClick={() => {
-                navigate("/ready");
+                navigate("/mystudy");
               }}
             >
               내 스터디
