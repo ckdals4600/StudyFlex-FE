@@ -8,12 +8,13 @@ import DeleteMember from "../components/DeleteMember";
 import axios from "axios";
 
 const MyPage = () => {
-  const [cookies] = useCookies();
+  const [cookies, setCookies] = useCookies();
   const navigate = useNavigate();
   const [basicInfo, setBasicInfo] = useRecoilState(getBasicInfo);
   const [isDClicked, setIsDClicked] = useState(false);
 
   useEffect(() => {
+    console.log(cookies);
     axios
       .get(`${process.env.REACT_APP_BASE_URL}/app/myPage`, {
         headers: { Authorization: `Bearer ${cookies.userToken}` },
@@ -97,6 +98,14 @@ const MyPage = () => {
               }}
             >
               내 스터디
+            </div>
+            <div
+              className="text-lg font-bold border-b-2 py-2 hover:bg-subColor hover:cursor-pointer"
+              onClick={() => {
+                navigate("/makestudy");
+              }}
+            >
+              스터디 생성하기
             </div>
           </div>
           <div>

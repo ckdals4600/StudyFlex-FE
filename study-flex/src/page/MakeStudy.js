@@ -9,6 +9,7 @@ import { useRecoilValue, useSetRecoilState } from "recoil";
 import { EmailState } from "../components/atom";
 import { useRecoilState } from "recoil";
 import { studyIdState } from "../components/atom";
+import { useCookies } from "react-cookie";
 
 const MakeStudy = () => {
   //const token = getCookie("userToken");
@@ -22,7 +23,7 @@ const MakeStudy = () => {
   };
 
   const [studyId, setStudyId] = useState(null);
-
+  const [cookies, setCookies] = useCookies();
   const [mainImg, setMainImg] = useState(null);
   const [tempImgURL, setTempImgURL] = useState("");
   const [tempImgFile, setTempImgFile] = useState(null);
@@ -44,6 +45,7 @@ const MakeStudy = () => {
   };
 
   useEffect(() => {
+    console.log(cookies);
     // tempImgFile이 업데이트되면 mainImg를 설정
     if (tempImgFile) {
       setMainImg(tempImgFile);
