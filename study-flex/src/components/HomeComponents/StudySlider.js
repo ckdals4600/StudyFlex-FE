@@ -73,7 +73,7 @@ const StudySlider = ({ isNew }) => {
                         : data?.map((item, i) =>
                             <SwiperSlide className=' bg-white rounded-lg  relative' key={i}>
                                 <Link to={`/study/${item.studyId}`} className='absolute top-0 space-y-4 w-full'>
-                                    <img src="imgs/python.png" className='rounded-t-lg h-28 w-full object-cover border-b' />
+                                    <img src={item.thumbnailUrl} className='rounded-t-lg h-28 w-full object-cover border-b' />
                                     <div className='sm:flex items-end justify-between px-1'>
                                         <div className='flex flex-col font-bold'>
                                             <span>{item.studyName}</span>
