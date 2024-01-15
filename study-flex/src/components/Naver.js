@@ -2,7 +2,7 @@ import naver from "../assets/icons/btnG_아이콘사각.png";
 
 export default function Naver() {
   const handleNaver = () => {
-    window.location.href = `https://nid.naver.com/oauth2.0/authorize?client_id=jCY_4IR0V30ue3FcwaJe&redirect_uri=http://localhost:8080/app/naver/callback&response_type=code`;
+    window.location.href = `https://nid.naver.com/oauth2.0/authorize?client_id=jCY_4IR0V30ue3FcwaJe&redirect_uri=http://localhost:3000/app/naver/callback&response_type=code`;
   };
 
   return (
