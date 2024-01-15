@@ -179,6 +179,7 @@ const MakeStudy = () => {
 
       if (response.status === 200) {
         console.log("성공");
+        console.log(response)
         setStudyId(response.data.result.studyId);
       } else {
         console.log("실패");
@@ -280,9 +281,8 @@ const MakeStudy = () => {
           <div
             key={category.id}
             onClick={() => handleCategoryClick(category.id)}
-            className={`flex justify-center items-center p-2 border border-black rounded-3xl m-2 cursor-pointer w-full ${
-              category.selected ? "bg-mainColor" : ""
-            }`}
+            className={`flex justify-center items-center p-2 border border-black rounded-3xl m-2 cursor-pointer w-full ${category.selected ? "bg-mainColor" : ""
+              }`}
           >
             {category.name}
           </div>

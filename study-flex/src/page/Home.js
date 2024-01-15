@@ -32,10 +32,8 @@ axios.interceptors.response.use(
         return config
     },
     function (err) {
-        if (err.response?.status === 401) {
-            console.log(err)
-            setCookie("loginState", false)
-        }
+        console.log(err)
+        setCookie("loginState", false)
 
 
         return Promise.reject(err)
