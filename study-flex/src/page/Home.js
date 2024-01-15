@@ -8,7 +8,7 @@ import Footer from '../components/Footer';
 import SearchInput from '../components/SearchInput';
 import { useRecoilValue } from 'recoil';
 import { loginState } from '../components/atom';
-import { getCookie, setCookie } from '../components/Cookie';
+import { getCookie, removeCookie, setCookie } from '../components/Cookie';
 import axios from 'axios';
 // Import Swiper React components
 
@@ -32,8 +32,10 @@ axios.interceptors.response.use(
         return config
     },
     function (err) {
-        console.log(err)
-        setCookie("loginState", false)
+        if (err.response?.status === 401 || 403) {
+            console.log(err)
+            removeCookie("loginState")
+        }
 
 
         return Promise.reject(err)

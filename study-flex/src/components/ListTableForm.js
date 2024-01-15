@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const ListTableForm = ({ apiUrl, listName }) => {
   const [data, setData] = useState({ list: [], totalPages: 0, page: 0 });
-
+  const navigate = useNavigate()
   useEffect(() => {
     const fetchData = async () => {
       const result = await axios.get(
         `${process.env.REACT_APP_BASE_URL}/${apiUrl}`
       );
+      console.log(result)
       setData({ ...result.data.result, list: result.data.result[listName] });
     };
 
@@ -19,7 +21,7 @@ const ListTableForm = ({ apiUrl, listName }) => {
     const result = await axios.get(
       `${process.env.REACT_APP_BASE_URL}/${apiUrl}/${id}`
     );
-    alert(result.data.result.content);
+    navigate(`detail/${id}`)
   };
 
   return (

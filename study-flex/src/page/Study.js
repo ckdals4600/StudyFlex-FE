@@ -224,6 +224,7 @@ const Study = () => {
       const response = await axios.get(
         `${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/notice`
       );
+      console.log("공지사항", response)
 
       if (response.data.is_success) {
         const notices = response.data.result.notices;
