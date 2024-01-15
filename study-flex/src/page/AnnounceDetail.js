@@ -3,11 +3,12 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
 const AnnounceDetail = () => {
-    const { announceId } = useParams()
+    const { announceId, inquiryId } = useParams()
+
     const [data, setData] = useState()
 
     useEffect(() => {
-        axios.get(`${process.env.REACT_APP_BASE_URL}/app/notices/${announceId}`)
+        axios.get(`${process.env.REACT_APP_BASE_URL}/app/${announceId ? "notices" : "inquiries"}/${announceId || inquiryId}`)
             .then(res => {
                 console.log(res)
                 setData(res.data.result)
