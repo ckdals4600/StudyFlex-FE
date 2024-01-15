@@ -1,6 +1,6 @@
 import { React, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { useNavigate, useLocation, useParams } from "react-router-dom";
+import { useNavigate, useLocation, useParams, Link } from "react-router-dom";
 import SearchInput from "../components/SearchInput";
 import Footer from "../components/Footer";
 import CustomCheckbox from "../components/StudyComponent/CustomCheckbox";
@@ -9,7 +9,7 @@ import axios from "axios";
 import { getCookie } from "../components/Cookie";
 
 const Study = () => {
-  const studyId = useParams().studyId;
+  const { studyId } = useParams();
   console.log(studyId);
   const { register, handleSubmit } = useForm();
   const onValid = (data) => {
@@ -216,14 +216,7 @@ const Study = () => {
       alert("팀장 전용 기능입니다.");
       return;
     }
-    const title = window.prompt("공지 제목을 입력하세요");
-    const content = window.prompt("공지 내용을 입력하세요");
-
-    if (title && content) {
-      postNotice(title, content);
-    } else {
-      alert("공지 제목과 내용을 모두 입력해주세요.");
-    }
+    navigate(`/${studyId}/writeAnnouncement`)
   };
 
   const getNotices = async () => {
@@ -365,7 +358,7 @@ const Study = () => {
           onClick={handleClick}
           className="w-1/2 grid justify-items-center"
         >
-          <img src="Vector.png" width="32px" height="32px"></img>
+          <img src="/imgs/speaker.png" width="32px" height="32px"></img>
           <div>공지하기</div>
         </button>
         <AlertModal
@@ -374,10 +367,10 @@ const Study = () => {
           goToPage={goToPage}
           message="팀장 전용 기능입니다."
         />
-        <button className="w-1/2 grid justify-items-center">
-          <img src="Siren.png" width="32px" height="32px"></img>
+        <Link to={`/`} className="w-1/2 grid justify-items-center">
+          <img src="/imgs/siren.png" width="32px" height="32px"></img>
           <div>신고하기</div>
-        </button>
+        </Link>
       </div>
       <Footer />
     </div>
