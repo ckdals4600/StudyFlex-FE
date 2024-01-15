@@ -4,38 +4,42 @@ import { useNavigate } from "react-router-dom";
 
 export default function GetMyStudy({ myStudy }) {
   const navigate = useNavigate();
-  console.log(myStudy)
+  console.log(myStudy);
   return (
     <>
-      {/*myStudy.map((d, index) => {*/}
-
-      <div
-        key={myStudy.id}
-        className=" cursor-pointer  border rounded-lg m-4 "
-        onClick={() => {
-          navigate(`/study/${myStudy.studyId}`);
-        }}
-      >
-        <img src={myStudy.thumbnailUrl} className=" text-center w-full h-56 object-cover rounded-t-lg" />
-        {/*<img src=`${myStudy.thumnailUrl}` />*/}
-        {myStudy /*.isParticipation*/ ? (
-          <div className="flex sm:items-center flex-col sm:flex-row gap-5 p-2">
-            <Recruiting />
-            <div className="font-bold">{myStudy.name}</div>
+      {myStudy.map((d, index) => {
+        return (
+          <div
+            key={index}
+            className=" cursor-pointer  border rounded-lg m-4 mt-8 "
+            onClick={() => {
+              navigate(`/study/${d.studyId}`);
+            }}
+          >
+            <img
+              src={d.thumbnailUrl}
+              className=" text-center w-full h-56 object-cover rounded-t-lg"
+            />
+            {d.status === "RECRUITING" ? (
+              <div className="flex sm:items-center flex-col sm:flex-row gap-5 p-2">
+                <Recruiting />
+                <div className="font-bold">{d.name}</div>
+              </div>
+            ) : (
+              <div className="flex sm:items-center flex-col sm:flex-row  gap-5 p-2">
+                <Full />
+                <div className="font-bold">{d.name}</div>
+              </div>
+            )}
           </div>
-        ) : (
-          <div className="flex sm:items-center flex-col sm:flex-row  gap-5 p-2">
-            <Full />
-            <div className="font-bold">{myStudy.name}</div>
-          </div>
-        )}
-      </div>
+        );
+      })}
     </>
   );
 }
 
-
-{/* <SwiperSlide className=' bg-white rounded-lg  relative' key={i}>
+{
+  /* <SwiperSlide className=' bg-white rounded-lg  relative' key={i}>
   <Link to={`/study/${item.studyId}`} className='absolute top-0 space-y-4 w-full'>
     <img src={item.thumbnailUrl} className='rounded-t-lg h-28 w-full object-cover border-b' />
     <div className='sm:flex items-end justify-between px-1'>
@@ -47,4 +51,5 @@ export default function GetMyStudy({ myStudy }) {
     </div>
   </Link>
 </SwiperSlide>
-                        ) */}
+                        ) */
+}
