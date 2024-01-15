@@ -54,7 +54,7 @@ const MyPage = () => {
               </div>
             </div>
             <div className="pl-1 text-xl text-gray-400">
-              {basicInfo.email.includes("@") ? basicInfo.email : `kakao member`}
+              {basicInfo.email ? basicInfo.email : `kakao member`}
             </div>
           </div>
           {basicInfo.schoolCertification ? (
