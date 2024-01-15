@@ -19,7 +19,6 @@ export default function MyStudy() {
         },
       })
       .then((res) => {
-        console.log(res)
         setCount(res.data.result.count);
         if (res.data.is_success) {
           setMyStudy(res.data.result.myStudyList);
@@ -57,11 +56,7 @@ export default function MyStudy() {
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-              {myStudy.map(study => <GetMyStudy key={study.id} myStudy={study} />)
-              }
-            </div>
-
+            <GetMyStudy myStudy={myStudy} />
           )}
         </div>
       </div>
