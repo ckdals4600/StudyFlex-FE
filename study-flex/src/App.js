@@ -19,6 +19,7 @@ import NaverLogin from "./components/NaverLogin";
 import ChangeInfo from "./page/ChangeInfo";
 import ServiceTerms from "./page/ServiceTerms";
 import MyStudy from "./page/MyStudy";
+import AnnounceDetail from "./page/AnnounceDetail";
 
 function App() {
   return (
@@ -54,6 +55,7 @@ function App() {
           path="/:studyNum/writeAnnouncement"
           element={<WriteAnnouncement />}
         />
+        <Route path="/announce/detail/:announceId" element={<AnnounceDetail />} />
         <Route path="/app/member/kakao/callback/*" element={<KakaoLogin />} />
         <Route path="/changeinfo" element={<ChangeInfo />} />
         <Route path="/serviceterms" element={<ServiceTerms />} />
