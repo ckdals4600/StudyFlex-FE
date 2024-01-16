@@ -57,7 +57,7 @@ const Categories = () => {
 
                 </div>
             </div>
-            <div className='flex justify-around pt-6 font-bold'>
+            <div className='flex justify-around pt-8 font-bold '>
                 <div className='flex items-center'>
                     <CiSquarePlus size={30} />카테고리 선택하기</div>
                 <div onClick={onClickMakeStudy} className='flex items-center'>

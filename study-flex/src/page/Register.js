@@ -13,7 +13,7 @@ const Register = () => {
     e.target.checked ? setIsChecked(true) : setIsChecked(false);
   };
   return (
-    <div className="sm:px-20 md:px-56 mx-2 py-5">
+    <div className="sm:px-20 md:px-56  py-5 bg-white">
       <SearchInput />
       <div className="mt-5">
         <div className="sm:text-2xl font-bold border-t-2 py-3">

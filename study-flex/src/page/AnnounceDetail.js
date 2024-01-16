@@ -16,14 +16,14 @@ const AnnounceDetail = () => {
             .catch(err => console.log(err))
     }, [])
     return (
-        <div className='flex justify-center'>
+        <div className='flex justify-center bg-white'>
             <div className='md:w-[768px] '>
                 <div className='border-b pt-4 pb-2'>
                     <div className='font-bold  text-xl'>{data?.title}</div>
                     <div className='pl-2 text-gray-300'> {data?.createdAt.slice(0, 10)}</div>
                 </div>
 
-                <div className='py-2'>{data?.content}</div>
+                <div className='py-2 '>{data?.content}</div>
             </div>
         </div>
 

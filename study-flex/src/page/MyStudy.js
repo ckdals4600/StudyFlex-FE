@@ -33,7 +33,7 @@ export default function MyStudy() {
       });
   }, []);
   return (
-    <div className="sm:px-20 md:px-56 mx-2 py-5">
+    <div className="sm:px-20 md:px-56 bg-white py-5">
       <SearchInput />
       <div>
         <div className="sm:text-3xl text-xl font-bold mt-10 pb-5 border-b-2">

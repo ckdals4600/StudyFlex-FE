@@ -42,7 +42,7 @@ function Login() {
       .catch((e) => console.log(e));
   };
   return (
-    <div className="sm:px-10 mx-2 py-5 flex flex-col justify-center items-center">
+    <div className="sm:px-10 py-5 flex flex-col justify-center items-center bg-white">
       <form
         className="mt-10 flex flex-col items-center justify-center gap-5 w-80 md:w-5/12 "
         onSubmit={handleSubmit(onSubmit)}
@@ -94,10 +94,10 @@ function Login() {
           <div>로그인유지</div>
         </div>
         <div className="font-bold text-sm flex">
-          <div className="border-r-2 border-black border-solid pr-2 hover:cursor-pointer">
+          {/*<div className=" border-solid pr-2 hover:cursor-pointer">
             비밀번호찾기
           </div>
-          <div className="pl-2 hover:cursor-pointer"> 회원가입</div>
+           <div className="pl-2 hover:cursor-pointer" onClick={()=>alert("sns로 로그인해주세요")}> 회원가입</div> */}
         </div>
       </div>
 

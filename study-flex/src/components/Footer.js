@@ -9,7 +9,7 @@ const Footer = () => {
       <div className="font-bold text-xl flex justify-center items-center">
         <img src={logo} className="w-52" />
       </div>
-      <div>
+      <div className="py-4 text-xs sm:text-sm">
         {texts.map((text, i) => (
           <span
             key={i}

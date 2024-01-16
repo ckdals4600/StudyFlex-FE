@@ -101,7 +101,7 @@ const Header = () => {
         </div>
       ) : null}
       <dialog id="my_modal_3" class="modal">
-        <div class="modal-box">
+        <div class="modal-box bg-white">
           <form method="dialog">
             <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 focus:border-none ">✕</button>
           </form>

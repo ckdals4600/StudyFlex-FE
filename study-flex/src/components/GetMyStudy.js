@@ -6,7 +6,7 @@ export default function GetMyStudy({ myStudy }) {
   const navigate = useNavigate();
   console.log(myStudy);
   return (
-    <>
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
       {myStudy.map((d, index) => {
         return (
           <div
@@ -20,21 +20,24 @@ export default function GetMyStudy({ myStudy }) {
               src={d.thumbnailUrl}
               className=" text-center w-full h-56 object-cover rounded-t-lg"
             />
-            {d.status === "RECRUITING" ? (
-              <div className="flex sm:items-center flex-col sm:flex-row gap-5 p-2">
-                <Recruiting />
-                <div className="font-bold">{d.name}</div>
-              </div>
-            ) : (
-              <div className="flex sm:items-center flex-col sm:flex-row  gap-5 p-2">
-                <Full />
-                <div className="font-bold">{d.name}</div>
-              </div>
-            )}
+            <div className="flex justify-between items-center px-7 sm:px-2">
+
+              <div className="font-bold">{d.name}</div>
+              {d.status === "RECRUITING" ? (
+                <div className="flex sm:items-center flex-col sm:flex-row gap-5 p-2">
+                  <Recruiting />
+
+                </div>
+              ) : (
+                <div className="flex sm:items-center flex-col sm:flex-row  gap-5 p-2">
+                  <Full />
+
+                </div>
+              )}</div>
           </div>
         );
       })}
-    </>
+    </div>
   );
 }
 

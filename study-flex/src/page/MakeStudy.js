@@ -209,7 +209,7 @@ const MakeStudy = () => {
   };
 
   return (
-    <div className="sm:px-20 md:px-56 mx-2 py-5">
+    <div className="sm:px-20 md:px-56 py-5 bg-white">
       <SearchInput />
       <div className="text-xl font-bold my-10">스터디를 생성하세요 !</div>
       <div className="font-bold mb-5">1. 스터디 대표사진 등록</div>

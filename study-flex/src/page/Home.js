@@ -35,6 +35,7 @@ axios.interceptors.response.use(
         if (err.response?.status === 401 || 403) {
             console.log(err)
             removeCookie("loginState")
+            removeCookie("userToken")
         }
 
 
@@ -52,7 +53,7 @@ const Home = () => {
         console.log(data)
     }
     return (
-        <div className='sm:px-10 mx-2 py-5 md:flex md:justify-center'>
+        <div className='sm:px-10 py-5 md:flex md:justify-center bg-white'>
             <div className=' md:w-[768px] '>
                 <SearchInput />
                 <div className='py-3'>

@@ -23,6 +23,8 @@ const Study = () => {
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const navigate = useNavigate();
 
+  const [studyName, setStudyName] = useState()
+
   function openModal() {
     setModalIsOpen(true);
   }
@@ -40,13 +42,14 @@ const Study = () => {
     axios
       .get(`${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/progress`)
       .then(function (response) {
-        console.log(response);
+        console.log("진행률", response);
         if (response.data.is_success) {
           const result = response.data.result;
-
+          setStudyName(result.name)
           // averageRate를 반올림하여 최종 진행율을 얻습니다.
           const table = document.querySelector(".bg-white");
           console.log(result);
+
           for (const data of result) {
             const row = document.createElement("tr");
             row.classList.add("border-y", "border-black");
@@ -238,10 +241,10 @@ const Study = () => {
 
         for (let i = 0; i < loopCount; i++) {
           const divElement = document.createElement("div");
-          divElement.className = "flex border-b border-black";
+          divElement.className = "flex border-b border-black ";
 
           const div1Element = document.createElement("div");
-          div1Element.className = "w-1/3 p-4 border-r-0";
+          div1Element.className = "w-1/3 p-4 border-r-0 ";
           divElement.appendChild(div1Element);
 
           const div2Element = document.createElement("div");
@@ -276,6 +279,7 @@ const Study = () => {
         `${process.env.REACT_APP_BASE_URL}/app/studies/${studyId}/participation`
       );
 
+
       if (response.data.is_success) {
         alert("참여가 완료되었습니다.");
       } else {
@@ -287,11 +291,11 @@ const Study = () => {
   };
 
   return (
-    <div className="sm:px-20 md:px-56 mx-2 py-5">
+    <div className="sm:px-20 md:px-56 py-5 bg-white">
       <SearchInput />
       <div className="font-bold my-10">자유롭게 스터디를 관리하세요!</div>
       <div className="font-bold grid justify-items-center mb-5">
-        스터디 이름
+        {studyName}
       </div>
       <div class="flex flex-col">
         <div class="-my-2 overflow-x-auto">
@@ -300,16 +304,16 @@ const Study = () => {
               <table class="min-w-full divide-y">
                 <thead>
                   <tr>
-                    <th class="text-center px-4 py-3 border-r border-black text-left text-xs leading-4 font-medium w-1/6">
+                    <th class="text-center px-4 py-3 border-r border-black  text-xs leading-4 font-medium w-1/6">
                       주차
                     </th>
-                    <th class="text-center px-4 py-3 border-r border-black text-left text-xs leading-4 font-medium w-1/4">
+                    <th class="text-center px-4 py-3 border-r border-black  text-xs leading-4 font-medium w-1/4">
                       일시
                     </th>
-                    <th class="text-center px-4 py-3 border-r border-black text-left text-xs leading-4 font-medium w-4/6">
+                    <th class="text-center px-4 py-3 border-r border-black  text-xs leading-4 font-medium w-4/6">
                       참여율
                     </th>
-                    <th class="text-center px-4 py-3 text-left text-xs leading-4 font-medium whitespace-no-wrap">
+                    <th class="text-center px-4 py-3  text-xs leading-4 font-medium whitespace-no-wrap">
                       완료
                     </th>
                   </tr>

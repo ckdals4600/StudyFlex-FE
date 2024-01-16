@@ -77,7 +77,7 @@ const Certify = () => {
   };
 
   return (
-    <div className="sm:px-20 md:px-56 mx-2 py-5 px-3">
+    <div className="sm:px-20 md:px-56 bg-white py-5 px-3">
       {isSearch ? (
         <div className="flex justify-center items-center h-dvh w-dvw absolute bottom-0 right-0 bg-black bg-opacity-70 z-50">
           <SelectUni setIsSearch={setIsSearch} setUni={setUni} uni={uni} />

@@ -28,13 +28,13 @@ const MyPage = () => {
   }, []);
 
   return (
-    <>
+    <div className="md:px-40">
       {isDClicked ? (
         <div className="absolute w-[100vw] h-[100vh] bg-black bg-opacity-75 flex justify-center items-center">
           <DeleteMember setIsDClicked={setIsDClicked} />
         </div>
       ) : null}
-      <div className="sm:px-10 md:px-46 mx-2 py-5 flex flex-col px-3">
+      <div className="sm:px-10 md:px-46 py-5 flex flex-col px-3 bg-white">
         <div className="md:w-full flex justify-start gap-2 items-center">
           <img src={Person} className="md:mr-3" />
           <div>
@@ -145,7 +145,7 @@ const MyPage = () => {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 
